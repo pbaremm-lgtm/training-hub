@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Specialty Vision Training</title>
+<meta name="claude:search" content="A free training hub for the Specialty Vision team with weekly lessons on building clear, trustworthy eye clinic websites. Members read lesson summaries, watch each lesson's video, take its quiz, tick off their progress, and open step-by-step screen recordings (plus narrated, zoomed-in versions for the AI Team) on checking doctor bios, adding reviews, swapping and optimizing images, fixing broken links and redirects, editing footers and using Claude prompts. It looks like a clean web app with a left sidebar menu for Lessons, Quizzes and Recorded videos and a deep teal welcome banner. Also known as a learning portal, LMS, course site or training library. A Prompts menu explains, in simple words, ready-made Claude prompts for fixing LiveCanvas pages: mobile view order, hero photos and heading underlines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1a20);
+--side:light-dark(#f3f8f8,#0f2229);
+--card:light-dark(#ffffff,#132a32);
+--soft:light-dark(#e6f3f1,#173640);
+--line:light-dark(#dbe7e7,#21404a);
+--ink:light-dark(#10232b,#e8f2f2);
+--mute:light-dark(#4d6570,#9db7bd);
+--teal:#1d8f88;--tealx:light-dark(#137069,#4cc9bd);
+--deep:#0c3442;--coral:#ff6a3d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+a{color:var(--tealx)}
+h1,h2,h3{line-height:1.1;margin:0}
+button,input{font:inherit}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:6px}
+
+.app{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100%}
+aside{background:var(--side);border-right:1px solid var(--line);padding:22px 16px;position:sticky;top:0;height:100vh;overflow:auto;display:flex;flex-direction:column;gap:6px}
+.logo{display:flex;align-items:center;gap:10px;padding:0 8px 18px;text-decoration:none;color:var(--ink)}
+.logo b{display:block;font-weight:800;letter-spacing:.06em;font-size:17px;line-height:1.05}
+.logo b span{color:var(--teal)}
+.logo small{display:inline-block;margin-top:5px;background:var(--soft);color:var(--tealx);font-weight:700;font-size:12px;padding:2px 8px;border-radius:6px}
+nav a{display:flex;align-items:center;gap:12px;min-height:44px;padding:0 12px;border-radius:10px;color:var(--ink);text-decoration:none;font-weight:600}
+nav a:hover{background:var(--soft)}
+nav a.on{background:var(--soft);color:var(--tealx)}
+nav svg{width:20px;height:20px;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+nav a em{margin-left:auto;font-style:normal;font-size:13px;color:var(--mute);font-weight:700}
+.grp{font-size:13px;color:var(--mute);font-weight:700;padding:16px 12px 4px}
+.wk a{font-weight:500;font-size:15px}
+.prog{margin-top:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px}
+.prog p{margin:0 0 8px;font-size:14px;color:var(--mute)}
+.prog strong{color:var(--ink)}
+.bar{height:8px;background:var(--soft);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:8px}
+
+main{padding:22px clamp(16px,3.5vw,44px) 60px;max-width:1240px;width:100%}
+.top{display:flex;gap:12px;align-items:center;margin-bottom:22px}
+.search{flex:1;max-width:520px;display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:0 12px}
+.search svg{width:18px;height:18px;stroke:var(--mute);fill:none;stroke-width:2}
+.search input{flex:1;border:0;background:none;color:var(--ink);font-size:16px;min-height:44px;outline:none}
+.menu{display:none}
+.scrim{display:none}
+
+.hero{background:linear-gradient(115deg,#0c3442 0%,#125565 55%,#1d8f88 100%);color:#fff;border-radius:20px;padding:clamp(22px,4vw,44px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:center;overflow:hidden}
+.hero p.k{margin:0 0 8px;color:#bfe9e3;font-weight:600}
+.hero h1{font-size:clamp(30px,4.2vw,48px);line-height:1.05;margin-bottom:12px}
+.hero p{margin:0 0 20px;color:#dcefee;max-width:52ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:11px;font-weight:700;text-decoration:none;border:0;cursor:pointer;background:var(--teal);color:#fff}
+.btn.hot{background:var(--coral);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.hero .btn.ghost{color:#fff;border-color:#ffffff66}
+.btn svg{width:18px;height:18px;fill:currentColor}
+.hero svg.art{width:100%;height:auto;display:block}
+
+h2.sec{font-size:clamp(24px,2.6vw,32px);margin:38px 0 6px}
+p.lead{margin:0 0 18px;color:var(--mute);max-width:70ch}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:20px}
+.stat{background:var(--soft);border-radius:14px;padding:16px 18px}
+.stat b{display:block;font-size:34px;line-height:1.1}
+.stat span{color:var(--mute);font-size:14px}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:var(--ink)}
+a.card:hover{border-color:var(--teal)}
+.card h3{font-size:19px}
+.card p{margin:0;color:var(--mute);font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:13px;font-weight:700}
+.tag{background:var(--soft);color:var(--tealx);padding:3px 9px;border-radius:20px}
+.tag.done{background:var(--teal);color:#fff}
+.tag.new{background:var(--coral);color:#fff}
+.thumb{aspect-ratio:16/8;border-radius:12px;background:linear-gradient(120deg,#0c3442,#1d8f88);display:grid;place-items:center;position:relative;overflow:hidden}
+.thumb::after{content:"";position:absolute;inset:auto -20% -60% 30%;height:120%;background:#ffffff14;border-radius:50%}
+.play{width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;z-index:1;box-shadow:0 6px 18px #0004}
+.play svg{width:22px;height:22px;fill:var(--deep);margin-left:3px}
+.card .foot{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+
+.week{margin-top:30px}
+.week h3{font-size:18px;margin-bottom:4px}
+.week > p{margin:0 0 12px;color:var(--mute);font-size:14px}
+
+/* lesson page */
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:700;text-decoration:none}
+.lhead h1{font-size:clamp(30px,4vw,46px);margin:8px 0 10px}
+.lhead p{margin:0;color:var(--mute);max-width:70ch;font-size:17px}
+.lgrid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;margin-top:24px;align-items:start}
+.video{display:block;text-decoration:none;color:#fff;border-radius:18px;overflow:hidden;background:linear-gradient(120deg,#0c3442,#1d8f88);aspect-ratio:16/9;position:relative}
+.video .in{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px}
+.video .play{width:78px;height:78px;margin:0 auto 12px}
+.video .play svg{width:30px;height:30px}
+.video b{display:block;font-size:18px}
+.video small{color:#cdeeea;font-size:14px}
+.player{display:block;width:100%;aspect-ratio:16/9;background:#0c3442;border-radius:14px}
+.vnote{margin:8px 0 0;font-size:14px;color:var(--mute)}
+.card .player{border-radius:12px}.card .vnote{margin:0}
+.card h3 a{color:var(--ink);text-decoration:none}
+.body h2{font-size:22px;margin:28px 0 8px}
+.body p{margin:0 0 12px;max-width:70ch}
+ul.checks{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+ul.checks li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:8px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+ul.checks li::before{content:"";width:22px;height:22px;border-radius:50%;background:var(--teal) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat;margin-top:2px}
+ol.steps{list-style:none;padding:0;margin:0;display:grid;gap:8px;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+ol.steps li::before{content:counter(s);width:30px;height:30px;border-radius:8px;background:var(--deep);color:#fff;display:grid;place-items:center;font-weight:800}
+.idea{margin:26px 0 0;background:var(--deep);color:#fff;border-radius:16px;padding:22px 24px;font-size:20px;font-weight:700;line-height:1.35}
+.idea small{display:block;font-size:14px;font-weight:600;color:#9fd8d0;margin-bottom:6px}
+.panel{background:var(--soft);border-radius:18px;padding:20px;display:grid;gap:12px;position:sticky;top:20px}
+.panel h3{font-size:20px}
+.panel ul{margin:0;padding-left:18px;color:var(--mute)}
+.panel .note{font-size:14px;color:var(--mute);margin:0}
+.tick{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:600;cursor:pointer}
+.tick input{width:22px;height:22px;accent-color:var(--teal)}
+.empty{padding:30px;text-align:center;color:var(--mute);border:1.5px dashed var(--line);border-radius:16px}
+
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:14px;overflow:hidden}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:13px;color:var(--mute);background:var(--soft)}
+td a.btn{min-height:40px;padding:0 14px;font-size:14px}
+.scroll{overflow-x:auto}
+footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+
+@media(max-width:980px){.lgrid{grid-template-columns:minmax(0,1fr)}.panel{position:static}}
+@media(max-width:900px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ aside{position:fixed;inset:0 auto 0 0;width:280px;z-index:20;transform:translateX(-105%);transition:transform .2s;box-shadow:0 0 40px #0005}
+ body.open aside{transform:none}
+ body.open .scrim{display:block}
+ .scrim{display:none;position:fixed;inset:0;background:#0006;z-index:10}
+ .menu{display:inline-grid;place-items:center;width:44px;height:44px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+ .menu svg{width:22px;height:22px;stroke:currentColor;stroke-width:2;fill:none}
+ .hero{grid-template-columns:minmax(0,1fr)}
+ .hero svg.art{max-width:380px}
+}
+@media(max-width:600px){.stats{grid-template-columns:minmax(0,1fr)}table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 14px;padding-inline-start:calc(8em + 14px);text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.plist{display:grid;gap:20px;max-width:900px}
+.pcard{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,28px)}
+.pcard h3{font-size:22px;margin:10px 0 2px}
+.pcard h4{font-size:16px;margin:18px 0 6px}
+.pcard > p{margin:0;max-width:70ch}
+.pcard ul,.pcard ol{margin:0}
+.tip{margin-top:16px !important;background:var(--soft);border-left:4px solid var(--coral);padding:12px 14px;border-radius:8px}
+.pbox{border:1px solid var(--line);border-radius:12px;margin-top:18px;overflow:hidden}
+.pbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:var(--soft);border-bottom:1px solid var(--line)}
+.pbox pre{margin:0;padding:14px 16px;max-height:300px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,Consolas,Menlo,monospace;background:var(--card)}
+.pbox.full pre{max-height:none}
+/* team sections + login */
+nav a .lk{margin-left:auto;width:16px;height:16px;stroke:var(--mute)}
+nav a em + .lk{margin-left:6px}
+.ico{width:48px;height:48px;border-radius:12px;background:var(--deep);color:#fff;display:grid;place-items:center}
+.ico svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tag.lock{background:var(--line);color:var(--mute)}
+.login{max-width:460px;margin:10px 0 0;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,30px);display:grid;gap:12px}
+.login h2{font-size:26px}
+.login p{margin:0;color:var(--mute)}
+.login input{min-height:46px;border:1.5px solid var(--line);border-radius:11px;padding:0 14px;background:var(--bg);color:var(--ink);font-size:16px}
+.login input:focus{border-color:var(--teal);outline:none}
+.login .err{color:var(--coral);font-weight:700;min-height:1.4em}
+.tbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
+.tbar .btn{min-height:40px;font-size:14px}
+iframe.player{border:0}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="app">
+<aside id="side">
+  <a class="logo" href="#home">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M3 20C9 10 31 10 37 20C31 30 9 30 3 20Z" fill="#1d8f88"/><circle cx="20" cy="20" r="7.5" fill="#fff"/><path d="M20 24.5c-3.2-2.3-5-3.9-5-5.9a2.7 2.7 0 0 1 5-1.4 2.7 2.7 0 0 1 5 1.4c0 2-1.8 3.6-5 5.9z" fill="#0c3442"/></svg>
+    <div><b>SPECIALTY <span>VISION</span></b><small>Training hub</small></div>
+  </a>
+  <nav id="nav"></nav>
+  <div class="prog" id="prog"></div>
+</aside>
+<div class="scrim" id="scrim"></div>
+<main>
+  <div class="top">
+    <button class="menu" id="menu" aria-label="Open menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    <label class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search lessons, quizzes, videos and prompts" aria-label="Search"></label>
+  </div>
+  <div id="view"><p>Loading lessons…</p></div>
+  <footer>Specialty Vision training hub. Free for every team member. New lessons, quizzes and videos are added each week.</footer>
+</main>
+</div>
+<script type="text/plain" id="prompt-mobile">
+I'm pasting the whole code of a page. Fix the mobile view and give me back the WHOLE updated page code.
+
+GOAL
+On phones and tablets (below 992px), every section must show the heading and text FIRST and the photo SECOND. This applies to the hero and to every section that has a photo next to text. Desktop (992px and wider) must stay exactly as it is now.
+
+HOW TO DO IT (Bootstrap order classes only, no layout rewrite)
+1. For each section with a photo column and a text column, check which one comes first in the code.
+   - Text column already first in the code, but the photo column has "order-first" (or "order-1"):
+     remove "order-first" from the photo column. Keep its "order-lg-*" class so desktop doesn't change.
+   - Photo column first in the code:
+     add "order-first" to the TEXT column, plus "order-lg-N" matching what desktop uses now
+     (use "order-lg-0" if the text column had no desktop order class).
+   - Never use flex-direction: column-reverse.
+2. Hero:
+   - Swap the column order classes so the text column is order-1 and the photo column is order-2 on mobile.
+     Keep the existing order-lg-* classes.
+   - If the theme's CSS fights the classes, add a scoped mobile rule:
+     @media (max-width: 991.98px) {
+       .PREFIX-hero .PREFIX-hero__copy  { order: 1 !important; }
+       .PREFIX-hero .PREFIX-hero__media { order: 2 !important; }
+     }
+   - The hero top padding must still clear the fixed header on mobile.
+     Keep any existing header-clear variable, e.g. padding-top: calc(var(--PREFIX-header-clear-mobile, 115px) + 48px).
+   - If the photo now ends the hero, set the hero's mobile padding-bottom to 0 so the photo meets the next section.
+   - If the hero has a decorative wave positioned from the TOP of the photo, re-anchor it from the BOTTOM so it stays at the same spot on the photo:
+     .PREFIX-hero__wave {
+       top: auto;
+       bottom: calc(var(--PREFIX-hero-photo-h) * 0.35);  /* 1 - the old top fraction */
+       transform: translateY(50%);
+     }
+3. Cut-out photos (a person with a transparent background) must not look like they're floating:
+   - If the photo is the last thing in its section on mobile and the next section has a coloured background, set that section's mobile padding-bottom to 0.
+   - Make the photo frame match the photo's own shape so the bottom of the person lands exactly on the next section's edge:
+     @media (max-width: 991.98px) {
+       .PREFIX-section { padding-bottom: 0; }
+       .PREFIX-section__img {
+         aspect-ratio: WIDTH / HEIGHT;   /* the image file's real size, e.g. 960 / 810 */
+         object-fit: contain;
+         object-position: center bottom;
+       }
+     }
+   - The whole photo should show, with nothing cropped from the head.
+4. Don't change any text, images, links, colours or desktop CSS. Put every new CSS rule inside @media (max-width: 991.98px) and inside the section's own style block.
+
+CHECK BEFORE YOU HAND IT BACK
+- At 390, 768 and 991px wide: every section shows the title first, the hero title isn't hidden under the header, nothing scrolls sideways, and cut-out photos sit flush on the next coloured band.
+- At 992, 1440 and 1920px wide: the page looks identical to before.
+- The div count is balanced (same number of opening and closing tags).
+
+DELIVER
+- The WHOLE updated page code (not just the changed sections), saved as "<Page name> (updated).html" in my Downloads folder and copied to my clipboard.
+- A before/after preview image (phone width) in Downloads so I can check it before pasting.
+- A short list of which sections changed.
+</script>
+<script type="text/plain" id="prompt-hero">
+Fix the hero photo on this page. Two problems:
+
+1. Desktop: on wide screens (1920px and up) the top of the person's head is cut off or hidden behind the header.
+2. Mobile: the person is off center (pushed to one side) instead of in the middle of the photo.
+
+Rules:
+- Only change the hero CSS. Do not touch any text, images, links or other sections.
+- Desktop: the photo must start below the header and never be taller than the space under it, so the whole head always shows.
+- Mobile: adjust object-position so the person's face sits in the middle of the photo box. Base the number on where the person actually is in the image, not a guess. If the hero photo uses object-fit: contain, the whole photo already shows, so leave mobile as it is.
+- Do not render the page, take screenshots, download images or write test scripts. Just edit the code.
+
+Give me the full updated HTML in a .txt file and a short list of what you changed. Do not push anything to the live site.
+
+Here is the HTML:
+[PASTE HTML HERE]
+</script>
+<script type="text/plain" id="prompt-underline">
+Fix the orange underlines in the headings on this page.
+One problem: Some headings underline two or more words, but each word has its own separate line, so the line breaks at the space between words and the pieces can sit at different heights. It should be one unbroken line under all the underlined words.
+Rules:
+- Only change the underlined parts of the headings and the CSS for them. Do not touch any text, images, links or other sections.
+- In each heading, replace the separate word spans (each with its own line span inside) with one plain span that holds the same words, for example: <span class="ludwick-heading-mark">Glaucoma Treatment</span>. Use the site's own class prefix in place of "ludwick".
+- Draw the line with a background on that span, not a border or a separate element, so it stays one line on desktop and splits cleanly under each line of text when the heading wraps on mobile. Add this CSS once in the nearest style block:
+.ludwick-heading-mark {
+margin-inline: -0.073em;
+padding-inline: 0.073em;
+background-image: linear-gradient(rgb(var(--bs-secondary-rgb)), rgb(var(--bs-secondary-rgb)));
+background-repeat: no-repeat;
+background-size: 100% 2px;
+background-position: 0 100%;
+-webkit-box-decoration-break: clone;
+box-decoration-break: clone;
+}
+- Keep the same color and thickness as the old line. If the old line used a different color or thickness, match it.
+- Remove old CSS for the separate word lines only if nothing else on the page still uses it.
+- Do not render the page, take screenshots, download images or write test scripts. Just edit the code.
+Give me the full updated HTML in a .txt file and a short list of the headings you changed. Do not push anything to the live site.
+Here is the HTML:
+[PASTE HTML HERE]
+</script>
+
+<script>
+{
+/* =========================================================
+   HOW TO ADD A NEW LESSON
+   Copy one { ... } block in LESSONS below, paste it at the end,
+   change the words and links, and save. The Lessons, Quizzes
+   pages update by themselves. (Recorded videos are set in RECORDINGS.)
+   - id: short, unique, letters/numbers/hyphens (used in the link)
+   - week: number of the week; add the week to WEEKS too
+   - file: the video file in the "videos" folder, so it plays right
+     on the page (leave "" to just link to Google Drive instead)
+   - quiz: Google Form link (leave "" if no quiz yet)
+   - sections: blocks shown on the lesson page
+       {h:"Heading", p:"Paragraph"}         a paragraph
+       {h:"Heading", checks:[...]}          a ticked list
+       {h:"Heading", steps:[...]}           a numbered list
+   ========================================================= */
+
+const WEEKS = [
+  {n:1, label:"Week 1", dates:"Oct 19 to Oct 25, 2026"},
+  {n:2, label:"Week 2", dates:"Oct 26 to Nov 1, 2026"},
+  {n:3, label:"Week 3", dates:"Nov 9 to Nov 15, 2026"}
+];
+
+const LESSONS = [
+{
+  id:"health-literacy", week:1, date:"Oct 19, 2026",
+  title:"Health Literacy Online",
+  sub:"Making health websites easy to use",
+  intro:"How to make landing pages easy for everyone to read and use.",
+  video:"https://drive.google.com/file/d/1Am9D_FAa1g9TInFQHJrCuDYInM2TMQqe/view",
+  videoName:"Fixing_Digital_Health_Training landing page.mp4", length:"About 7 minutes", file:"videos/health-literacy.mp4",
+  quiz:"https://forms.gle/nYJSaDz51AdhZoYd7",
+  quizInfo:["7 easy fill-in-the-blank questions","1 short question about how the training helps your work","Takes about 5 minutes"],
+  sections:[
+    {h:"The problem", p:"9 out of 10 adults have a hard time using health information. Most people don't read whole web pages. They only read about a quarter of a page. Their eyes skim across the top, then down the left side, like the letter “F.” When a website is hard to use, that's the website's fault, not the reader's."},
+    {h:"Hard words cost a lot", p:"Pages written at a Grade 5–7 level get the most people to take action, like booking a visit. Pages at Grade 10–12 do about half as well. Most eye care materials are written at Grade 11, which is too high. When Duke University rewrote its handouts at about Grade 6, their quality scores jumped from 60% to 88%."},
+    {h:"How to fix it", checks:[
+      "Use simple words. Aim for a Grade 6–7 reading level.",
+      "Make pages easy to skim. Use short chunks, clear headings, big text, and lots of empty space.",
+      "Put the answer first. Ask the question, give the short answer, then explain.",
+      "Think about phones. Most visitors use phones, and pages load slower on phones. Keep forms to 4 boxes or fewer.",
+      "Build trust. Show the doctor's name, sources, and the date the page was last checked.",
+      "Test with real people, including someone who has trouble reading or seeing.",
+      "Use AI carefully. It can help, but it can make up facts. A person must always check health information."
+    ]}
+  ],
+  idea:"Simple design helps everyone."
+},
+{
+  id:"cdc-clear-communication", week:1, date:"Oct 20, 2026",
+  title:"CDC Clear Communication Index",
+  sub:"Making eye care pages easy to understand",
+  intro:"A 20-item checklist that helps us write eye clinic pages patients can understand and act on.",
+  video:"https://drive.google.com/file/d/1QuS_dIpsRGOxr1MsOyjqp_q7DgtVmgCt/view",
+  videoName:"CDC_Clear_Comm_Index learning.mp4", length:"About 4 minutes", file:"videos/cdc-clear-communication.mp4",
+  quiz:"https://forms.gle/5JHp82hENVx3HxpG8",
+  quizInfo:["7 easy fill-in-the-blank questions","1 short question about how the training helps your work","Takes about 3 minutes"],
+  sections:[
+    {h:"The problem", p:"Many clinic websites copy medical notes straight onto the page. Words like “OD,” “QID,” or “intraocular pressure” feel like a secret code to patients. When patients can't understand a page, they may feel worried, give up, or skip their eye exam. Confusing words can even cause harm, like putting drops in the wrong eye."},
+    {h:"The tool", p:"The CDC Clear Communication Index is a checklist made by health experts. It asks simple questions, like “Is the main message at the top?” and “Does it tell people what to do?” You score your page, and the goal is 90 or higher out of 100. It takes the guessing out of our work and helps us explain our changes to clinics."},
+    {h:"How to fix it", checks:[
+      "Put the main message first, like a big “Book your exam” button.",
+      "Use short numbered steps.",
+      "Use simple words, like “eye doctor” instead of “ophthalmologist.”",
+      "Explain why it matters.",
+      "Use easy numbers, like “about 1 hour.”",
+      "Explain risks honestly: “Your vision will be blurry. Bring a driver.”"
+    ]}
+  ],
+  idea:"Write for the patient, not the doctor."
+},
+{
+  id:"5-rules-eye-clinics", week:1, date:"Oct 22, 2026",
+  title:"5 Rules for Eye Clinic Websites",
+  sub:"Simple words, honest and kind, low vision design, friendly forms, team checklist",
+  intro:"Many people who visit an eye clinic website are worried about their eyes, and some can't see well. These 5 rules help us make websites that are easy, kind, and clear for everyone.",
+  video:"https://drive.google.com/file/d/1-qsLuND6GSbz-jJ_gV2lmb6Yil0fRdeW/view",
+  videoName:"5_Rules_for_Eye_Clinics.mp4", length:"About 2 minutes", file:"videos/5-rules-eye-clinics.mp4",
+  quiz:"https://forms.gle/mbJNVjs7vnZgwr8t5",
+  quizInfo:["7 easy fill-in-the-blank questions","1 short question about your work","Takes about 3 minutes"],
+  sections:[
+    {h:"The 5 rules", steps:[
+      "Use simple words. Keep sentences under 20 words. Say “Talk to an eye doctor,” not “Consult a clinician.”",
+      "Be honest and kind. Don't promise “perfect vision.” Tell the truth gently so people trust us.",
+      "Design for people who can't see well. Use dark text on a light background, make sure the page still works when zoomed in, and add descriptions to images.",
+      "Keep forms friendly. Ask one question at a time, like “What is your date of birth?” instead of “DOB.”",
+      "Check together. Before any page goes live, the team checks it against these rules."
+    ]}
+  ],
+  idea:"Our job is to do the hard work, so our patients don't have to."
+},
+{
+  id:"trusted-eye-clinic-sites", week:2, date:"Oct 27, 2026",
+  title:"Trusted Eye Clinic Sites",
+  sub:"What makes a clinic website believable",
+  intro:"A Stanford study by BJ Fogg looked at what makes people trust a website. Trust comes from two things: being honest (trustworthiness) and knowing your stuff (expertise). People notice how a site looks first, then decide if they believe it.",
+  video:"https://drive.google.com/file/d/188NthyD_tZ86tAYlSIhvc_ZZyXQLAxMA/view",
+  videoName:"Trusted_Eye_Clinic_Sites.mp4", length:"About 3 minutes", file:"videos/trusted-eye-clinic-sites.mp4",
+  quiz:"https://forms.gle/KMRCEDFN2ovD5jPH9",
+  quizInfo:["7 easy fill-in-the-blank questions","1 short question about your work","Takes about 3 minutes"],
+  sections:[
+    {h:"5 ways we can use this", steps:[
+      "Look clean and professional. Almost half of people's comments in the study were about how a site looked.",
+      "Show real people. Add doctor credentials, staff photos, and short bios so patients see who will care for them.",
+      "Show we're a real clinic. Make the address, phone number, and clinic photos easy to find.",
+      "Skip the sales talk. Avoid pop-ups and salesy words. Be clear, simple, and sincere.",
+      "Fix the small stuff. Typos, broken links, and old information quietly break trust. Check every page before it goes live."
+    ]}
+  ],
+  idea:"If patients can trust our website, they'll trust us with their eyes."
+},
+{
+  id:"better-eye-clinic-websites", week:3, date:"Nov 9, 2026",
+  title:"Better Eye Clinic Websites",
+  sub:"Follow each step a patient takes, see how they feel, and make every step simple",
+  intro:"This lesson shows each step a patient takes on the way to an eye exam and how they feel along the way. It also shows how our website can help them feel calm.",
+  video:"https://drive.google.com/file/d/1ujSAH-DrJLIxShilkZK172HD-BYBkRRK/view",
+  videoName:"Better_Eye_Clinic_Websites.mp4", length:"About 2 minutes", file:"videos/better-eye-clinic-websites.mp4",
+  quiz:"https://forms.gle/s76338qUyn5gtpns9",
+  quizInfo:["7 easy fill-in-the-blank questions","1 short question about how the training helps your work","Takes about 3 minutes"],
+  sections:[
+    {h:"The patient's journey", steps:[
+      "Noticing. The patient notices blurry vision.",
+      "Understanding. They search their symptoms online.",
+      "Evaluating. They visit the clinic website.",
+      "Deciding. They book the appointment.",
+      "After. Follow-up care and reviews."
+    ]},
+    {h:"What gets in the way", p:"Complex medical jargon makes patients feel lost and overwhelmed on websites. Write simple, jargon-free explanations at a sixth-grade reading level, and use clear buttons that say exactly what happens next."},
+    {h:"Three website rules", checks:["Center user needs.","Simplify the text.","Test with patients."]}
+  ],
+  idea:"Would your clinic's website make you feel safe?"
+}
+];
+
+/* AI TEAM VIDEOS (shown in the AI Team section under "Team videos").
+   Each group is one Google Drive folder of screen recordings.
+   To add a video: copy a {title, date, url, file, length} line into "videos".
+   file = small web copy in videos/rec/ so it plays on the page ("" = Drive link only).
+   To add a new folder: copy a whole { group ... } block. */
+const RECORDINGS = [
+  {group:"How to check Dr. Bio and add reviews",
+   folder:"https://drive.google.com/drive/folders/1IPOHOjp522bcifH5ZMtkbvBIgjNhSxvB",
+   videos:[
+    {title:"Reviews for doctors, Dr. Bio", date:"Sep 12, 2026", url:"https://drive.google.com/file/d/1AIFBGZaYuNAY-hO8cDGAeE4eyXwmCvPf/view", file:"videos/rec/reviews-for-doctors-dr-bio.mp4", length:"12 min"},
+    {title:"Checking Dr. Bio", date:"Sep 12, 2026", url:"https://drive.google.com/file/d/1RRNkBd5ZXVzTKs6CBac1NJorL3OCMvwJ/view", file:"videos/rec/checking-dr-bio.mp4", length:"20 min"},
+    {title:"Dr. Bio: changing the image", date:"Sep 12, 2026", url:"https://drive.google.com/file/d/1rlJlunre7BmIoRsxoJkqK0QtZwMRYVLT/view", file:"videos/rec/dr-bio-changing-image.mp4", length:"4 min"},
+    {title:"Adding reviews (Specialty)", date:"Sep 12, 2026", url:"https://drive.google.com/file/d/1wkRTFGjJyGMoPZrMa_RyDWFjPL72JYw5/view", file:"videos/rec/adding-reviews-specialty.mp4", length:"4 min"},
+    {title:"Adding reviews for doctors that are missing some", date:"Sep 12, 2026", url:"https://drive.google.com/file/d/10BvoIX2vqGOD811u84AYzwj6MstgEBpj/view", file:"videos/rec/adding-missing-reviews.mp4", length:"7 min"},
+    {title:"Additional sample for checking Dr. Bio", date:"Sep 12, 2026", url:"https://drive.google.com/file/d/1pFQEOTUlHgKAHQFK_OqUj25AdZfa55G3/view", file:"videos/rec/additional-sample-dr-bio.mp4", length:"13 min"},
+    {title:"Update slug", date:"Sep 12, 2026", url:"https://drive.google.com/file/d/1_UKKDZV7r_fsfxNBuJU9c4QOW6kWbMHn/view", file:"videos/rec/update-slug.mp4", length:"3 min"},
+    {title:"Tagged doctors", date:"Sep 14, 2026", url:"https://drive.google.com/file/d/19YjEWWCcbh1SeiiZMmrg3sb-KJ1go0sv/view", file:"videos/rec/tagged-doctors.mp4", length:"2 min"},
+    {title:"Tagged doctors review", date:"Sep 14, 2026", url:"https://drive.google.com/file/d/1zX8pw6yR_aTbXq_dTj8dFJUFqRDc-weU/view", file:"videos/rec/tagged-doctors-review.mp4", length:"5 min"}
+   ]},
+  {group:"Images and stock photos",
+   folder:"https://drive.google.com/drive/folders/1RH6p8NoGvhFnuNIuNbqiJ6xRiAETWFzo",
+   videos:[
+    {title:"Changing images on a page", date:"Sep 10, 2026", url:"https://drive.google.com/file/d/1r8gVsfz3g0XrAVzvA7z5qkjHbtbAO5sy/view", file:"videos/rec/changing-image.mp4", length:"6 min"},
+    {title:"Updating stock images, buttons, broken links, mobile view and sitemap", date:"Sep 10, 2026", url:"https://drive.google.com/file/d/11365bnz_J6ov_MTHGiGH6rFVO3IontwU/view", file:"videos/rec/updating-stock-images-buttons-links.mp4", length:"9 min"},
+    {title:"Article hero images", date:"Sep 17, 2026", url:"https://drive.google.com/file/d/1X9NpDJKVJbfkw-f_ICh_xgKu2a7O0Urj/view", file:"videos/rec/articles-image.mp4", length:"2 min"},
+    {title:"Visual DNA: making stock photos from a reference photo", date:"Sep 29, 2026", url:"https://drive.google.com/file/d/1lyt-C2_KM-N1hFt-NOgexAQR8DZANO3d/view", file:"videos/rec/visual-dna-stock-photos.mp4", length:"11 min"},
+    {title:"Optimized images in the Media Library", date:"Oct 15, 2026", url:"https://drive.google.com/file/d/12ELQbpApHBqrHjlcqZmpB63-PFeFZMlI/view", file:"videos/rec/optimized-image.mp4", length:"2 min"}
+   ]},
+  {group:"Links, redirects and footers",
+   folder:"https://drive.google.com/drive/folders/1RH6p8NoGvhFnuNIuNbqiJ6xRiAETWFzo",
+   videos:[
+    {title:"Fixing broken links and the 404 page", date:"Sep 10, 2026", url:"https://drive.google.com/file/d/1v5FJE93lmKt-6fmTNKG44_T5dcqgN4XL/view", file:"videos/rec/broken-links.mp4", length:"6 min"},
+    {title:"Redirect mapping review (meeting with Joseph)", date:"Dec 9, 2026", url:"https://drive.google.com/file/d/1HYMxczjIAOkUwnghkcXaN9i24PJ-Bl1H/view", file:"videos/rec/redirect-mapping-review.mp4", length:"7 min"},
+    {title:"Meeting: how to do the redirect task", date:"Dec 10, 2026", url:"https://drive.google.com/file/d/1DqONcfYR9r0-S3YNq-aXv9mHw4uO0CZK/view", file:"videos/rec/redirect-task-meeting.mp4", length:"12 min"},
+    {title:"Editing the global footer partial", date:"Dec 14, 2026", url:"https://drive.google.com/file/d/1j2n5tZGzgiLXkt8M33zo9rkrAwzDR4_4/view", file:"videos/rec/global-footer-partial.mp4", length:"4 min"}
+   ]},
+  {group:"Page reviews and Claude prompts",
+   folder:"https://drive.google.com/drive/folders/1RH6p8NoGvhFnuNIuNbqiJ6xRiAETWFzo",
+   videos:[
+    {title:"Dr. Bio review with Avner: matching the page to the bio doc", date:"Sep 23, 2026", url:"https://drive.google.com/file/d/1mXf3Ax9PXuXMveSI9O9tL0Bx4ZNlJ18j/view", file:"videos/rec/dr-bio-review-avner.mp4", length:"9 min"},
+    {title:"Using Claude prompts to fix headings and hero photos", date:"Dec 2, 2026", url:"https://drive.google.com/file/d/1n7HoTq62zyd1Gjh0NjLQs5LVFedxKThV/view", file:"videos/rec/claude-prompts-headings-hero.mp4", length:"6 min"}
+   ]}
+];
+/* =========================================================
+   TEAMS (the "Team videos" menu). Each team has its own passcode,
+   so only that team can open its videos on this page.
+   - To add a video for a team: copy a {title, date, url, file, length}
+     line into that team's "videos". Leave file "" and the video plays
+     from Google Drive right on the page.
+   - To add a team: copy a whole { id ... } block.
+   - To change a passcode: open the page with #passcode at the end of
+     the address (for example index.html#passcode), type the new
+     passcode, and paste the code it gives you into "pass".
+   Starting passcodes: AI Team = AITeam2026, Design Team = Design2026,
+   Web Team = WebTeam2026, Avner AI Training = AvnerAI2026.
+   (Delete this line once you change them.)
+   ========================================================= */
+const TEAMS = [
+  {id:"ai", name:"AI Team",
+   about:"Screen recordings for Dr. Bio checks, reviews, images, links, redirects, footers and Claude prompts.",
+   pass:"518fb93e9e5cb955c812b930ce80ccaf0366f8b5598cd8fcf7686bf19f1992e0",
+   groups:RECORDINGS},
+  {id:"ai-plus", name:"AI Team enhanced",
+   about:"Step-by-step versions of the AI Team recordings, with a voiceover, zoom-ins on each click and captions.",
+   pass:"518fb93e9e5cb955c812b930ce80ccaf0366f8b5598cd8fcf7686bf19f1992e0",
+   groups:[
+    {group:"How to check Dr. Bio and add reviews", folder:"", videos:[
+     {title:"Reviews for doctors, Dr. Bio", date:"Dec 17, 2026", url:"", file:"videos/rec/ai-enhanced/reviews-for-doctors-dr-bio.mp4", length:"3 min"},
+     {title:"Checking Dr. Bio", date:"Dec 17, 2026", url:"", file:"videos/rec/ai-enhanced/checking-dr-bio.mp4", length:"3 min"},
+     {title:"Dr. Bio: changing the image", date:"Dec 17, 2026", url:"", file:"videos/rec/ai-enhanced/dr-bio-changing-image.mp4", length:"2 min"},
+     {title:"Adding reviews (Specialty)", date:"Dec 17, 2026", url:"", file:"videos/rec/ai-enhanced/adding-reviews-specialty.mp4", length:"2 min"},
+     {title:"Update slug", date:"Dec 17, 2026", url:"", file:"videos/rec/ai-enhanced/update-slug.mp4", length:"2 min"}
+    ]},
+    {group:"Images and stock photos", folder:"", videos:[
+     {title:"Changing images on a page", date:"Dec 17, 2026", url:"", file:"videos/rec/ai-enhanced/changing-images-on-a-page.mp4", length:"3 min"},
+     {title:"Stock images, buttons, mobile view and sitemap", date:"Dec 17, 2026", url:"", file:"videos/rec/ai-enhanced/stock-images-buttons-mobile-sitemap.mp4", length:"3 min"},
+     {title:"Optimized images in the Media Library: fixing a blurry photo", date:"Dec 17, 2026", url:"", file:"videos/rec/ai-enhanced/optimized-images-media-library.mp4", length:"1 min"}
+    ]},
+    {group:"Links, redirects and footers", folder:"", videos:[
+     {title:"Fixing broken links and the 404 page", date:"Dec 17, 2026", url:"", file:"videos/rec/ai-enhanced/fixing-broken-links.mp4", length:"2 min"},
+     {title:"Redirect mapping: matching old pages to the new site", date:"Dec 17, 2026", url:"", file:"videos/rec/ai-enhanced/redirect-mapping.mp4", length:"3 min"}
+    ]},
+    {group:"Page reviews and Claude prompts", folder:"", videos:[
+     {title:"Dr. Bio review: matching the page to the old bio", date:"Dec 17, 2026", url:"", file:"videos/rec/ai-enhanced/dr-bio-review-old-bio.mp4", length:"2 min"},
+     {title:"Using Claude prompts to fix headings and hero photos", date:"Dec 17, 2026", url:"", file:"videos/rec/ai-enhanced/claude-prompts-headings-hero.mp4", length:"2 min"}
+    ]}
+   ]},
+  {id:"design", name:"Design Team",
+   about:"Videos on layout, composition and design basics.",
+   pass:"1e9d4dd8492f8b97cf1ab989c438920098c1d3542b2a2e57e63927b5c323f372",
+   groups:[
+    {group:"Layout and composition", folder:"", videos:[
+     {title:"The Unreadable Invite: Layout and Composition for Beginners", date:"Dec 16, 2026", url:"https://drive.google.com/file/d/15d_HRjNxW6MvpjulcmtRCnMhOKs1Q4hK/view", file:"videos/rec/design/design-layout-composition.mp4", length:"5 min"},
+     {title:"Layout & Composition: the five basic principles", date:"Dec 17, 2026", url:"", file:"videos/rec/design/layout-composition-five-principles.mp4", length:"4 min"}
+    ]}
+   ]},
+  {id:"web", name:"Web Team",
+   about:"Videos on reviewing mockups, running the build workflow and setting up globals.",
+   pass:"78dc1c4411c3cd2fc350ff2117b1aad8cfc98ecb9c1a5095423d7fdf9d0921cf",
+   groups:[
+    {group:"Reviewing Figma mockups", folder:"", videos:[
+     {title:"The Blueprint Check: Reviewing Figma Mockups", date:"Dec 16, 2026", url:"https://drive.google.com/file/d/1IxaFYgOUo4LQ9Ao3h46mZNXidyq-9a_9/view", file:"videos/rec/web/web-figma-mockups-review.mp4", length:"4 min"},
+     {title:"Reviewing Figma mockups: every page, template and design check", date:"Dec 17, 2026", url:"", file:"videos/rec/web/reviewing-figma-mockups.mp4", length:"3 min"}
+    ]},
+    {group:"Website build workflow", folder:"", videos:[
+     {title:"Running the workflow: get ready to build (steps 1 to 5)", date:"Dec 17, 2026", url:"", file:"videos/rec/web/running-the-workflow-get-ready-to-build.mp4", length:"6 min"},
+     {title:"Reviewing globals, header and footer", date:"Dec 17, 2026", url:"", file:"videos/rec/web/reviewing-globals-header-footer.mp4", length:"7 min"}
+    ]}
+   ]},
+  {id:"avner", name:"Avner AI Training",
+   about:"Claude Code training from Avner's AI Training folder: the masterclass (CLAUDE.md, commands and hooks, MCP, PRP, sub-agents, YOLO mode) and agentic loops.",
+   pass:"e5bd2dfd56f12893202ad5dda46588462ed2c41597cbda6025b90a18925594f3",
+   groups:[
+    {group:"Claude Code masterclass", folder:"", videos:[
+     {title:"Claude Code masterclass: CLAUDE.md, commands and hooks, MCP, PRP, sub-agents and YOLO mode", date:"Dec 19, 2026", url:"", file:"videos/rec/avner/claude-code-masterclass.mp4", length:"6 min"},
+     {title:"Agentic loops: turn-based, /goal, /loop and /schedule", date:"Dec 19, 2026", url:"", file:"videos/rec/avner/claude-code-agentic-loops.mp4", length:"4 min"}
+    ]}
+   ]}
+];
+const teamCount = t => t.groups.reduce((n, g) => n + g.videos.length, 0);
+
+/* passcode check (SHA-256, so passcodes aren't written in the page) */
+function sha256(s){const K=[],H=[];let n=2,c=0;const isP=x=>{for(let i=2;i*i<=x;i++)if(x%i==0)return 0;return 1},f=x=>(x-Math.floor(x))*2**32|0;while(c<64){if(isP(n)){if(c<8)H[c]=f(n**.5);K[c++]=f(n**(1/3))}n++}
+const b=unescape(encodeURIComponent(s)),l=b.length,w=[];for(let i=0;i<l;i++)w[i>>2]|=b.charCodeAt(i)<<(24-(i%4)*8);w[l>>2]|=0x80<<(24-(l%4)*8);w[((l+8>>6)+1)*16-1]=l*8;for(let i=0;i<w.length;i++)w[i]|=0;
+const r=(x,y)=>x>>>y|x<<32-y;for(let j=0;j<w.length;j+=16){const W=w.slice(j,j+16),h=H.slice();for(let i=0;i<64;i++){if(i>15){const a=W[i-15],z=W[i-2];W[i]=(r(a,7)^r(a,18)^a>>>3)+W[i-16]+(r(z,17)^r(z,19)^z>>>10)+W[i-7]|0}const[a,bb,cc,,e,ff,g,hh]=h,t1=hh+(r(e,6)^r(e,11)^r(e,25))+(e&ff^~e&g)+K[i]+W[i]|0,t2=(r(a,2)^r(a,13)^r(a,22))+(a&bb^a&cc^bb&cc)|0;h.unshift(t1+t2|0);h[4]=h[4]+t1|0;h.pop()}for(let i=0;i<8;i++)H[i]=H[i]+h[i]|0}
+return H.map(x=>(x>>>0).toString(16).padStart(8,'0')).join('')}
+const AKEY = 'sv-team-access';
+let access = {};
+try { access = JSON.parse(localStorage.getItem(AKEY) || '{}') || {}; } catch (e) { access = {}; }
+const saveAccess = () => { try { localStorage.setItem(AKEY, JSON.stringify(access)); } catch (e) {} };
+const canSee = t => access[t.id] === t.pass;
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY = 'sv-training-progress';
+let prog = {};
+try { prog = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { prog = {}; }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(prog)); } catch (e) {} };
+const st = id => prog[id] || {};
+const doneCount = () => LESSONS.filter(l => st(l.id).watched && (st(l.id).quiz || !l.quiz)).length;
+const latest = LESSONS[LESSONS.length - 1];
+const weekOf = n => WEEKS.find(w => w.n === n) || {label:'Week ' + n, dates:''};
+
+const ICON = {
+  home:'<svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>',
+  lessons:'<svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 21V5M9 8h6"/></svg>',
+  quizzes:'<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 9l1.5 1.5L13 8M9 15h6"/></svg>',
+  videos:'<svg viewBox="0 0 24 24"><rect x="3" y="5" width="13" height="14" rx="2"/><path d="M16 10l5-3v10l-5-3z"/></svg>',
+  prompts:'<svg viewBox="0 0 24 24"><path d="M4 4h16v12H8l-4 4z"/><path d="M8 9h8M8 12h5"/></svg>',
+  ai:'<svg viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="12" rx="3"/><path d="M12 7V4M9 12h.01M15 12h.01M9.5 16h5"/></svg>',
+  design:'<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.3-1-1.6-1-2.6 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><path d="M7.5 11h.01M10 7.5h.01M14.5 7.5h.01"/></svg>',
+  'ai-plus':'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/><path d="M8 9.5v5l4-2.5z"/></svg>',
+  web:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 14l-2 2 2 2M15 14l2 2-2 2"/></svg>',
+  avner:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2-3 2M12 15h5"/></svg>'
+};
+const LOCK = '<svg class="lk" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+const PLAY = '<span class="play"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span>';
+const EXT = '<svg viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14zM5 5h6v2H7v10h10v-4h2v6H5z"/></svg>';
+
+function player(l) {
+  if (l.file) return `<video class="player" controls preload="metadata" playsinline data-id="${esc(l.id)}" src="${esc(l.file)}#t=0.5"></video>
+    <p class="vnote">${l.length?esc(l.length)+' · ':''}<a href="${esc(l.video)}" target="_blank" rel="noopener">Can't play it? Open in Google Drive</a></p>`;
+  return `<a class="video" href="${esc(l.video)}" target="_blank" rel="noopener" data-id="${esc(l.id)}"><div class="in"><div>${PLAY}<b>Watch the video</b><small>${esc(l.videoName)}${l.length?' · '+esc(l.length):''} · opens in Google Drive</small></div></div></a>`;
+}
+
+function tags(l) {
+  const s = st(l.id), t = [];
+  t.push(`<span class="tag">${esc(weekOf(l.week).label)}</span>`);
+  if (l === latest) t.push('<span class="tag new">This week</span>');
+  if (s.watched) t.push('<span class="tag done">Watched</span>');
+  if (s.quiz) t.push('<span class="tag done">Quiz done</span>');
+  return `<div class="meta">${t.join('')}</div>`;
+}
+
+/* ---------- sidebar ---------- */
+function side(route) {
+  const items = [['lessons','Lessons',LESSONS.length],['quizzes','Quizzes',LESSONS.filter(l=>l.quiz).length],['prompts','Prompts',PROMPTS.filter(p=>p.text).length]];
+  const cur = route.startsWith('lesson-') ? 'lessons' : route;
+  const link = (k, n, c, ic, extra='') => `<a href="#${k}" class="${cur===k?'on':''}">${ic}${n}${c?`<em>${c}</em>`:''}${extra}</a>`;
+  $('#nav').innerHTML = link('home','Home',0,ICON.home)
+    + '<div class="grp">For everyone</div>' + items.map(([k,n,c]) => link(k,n,c,ICON[k])).join('')
+    + '<div class="grp">Team videos</div>' + TEAMS.map(t => link('team-'+t.id, esc(t.name), canSee(t)?teamCount(t):0, ICON[t.id]||ICON.videos, canSee(t)?'':LOCK)).join('');
+  const d = doneCount(), pct = Math.round(d / LESSONS.length * 100);
+  $('#prog').innerHTML = `<p><strong>${d} of ${LESSONS.length}</strong> lessons finished</p><div class="bar"><i style="width:${pct}%"></i></div><p style="margin:8px 0 0;font-size:13px">Saved in this browser only.</p>`;
+}
+
+/* ---------- pages ---------- */
+function lessonCard(l) {
+  return `<a class="card" href="#lesson-${esc(l.id)}">
+    <div class="thumb">${PLAY}</div>${tags(l)}
+    <h3>${esc(l.title)}</h3><p>${esc(l.sub)}</p>
+    <div class="meta" style="color:var(--mute);font-weight:600">${esc(l.date)}</div></a>`;
+}
+
+function home() {
+  const d = doneCount();
+  return `<section class="hero">
+    <div><p class="k">This week's lesson · ${esc(weekOf(latest.week).label)}</p>
+    <h1>${esc(latest.title)}</h1><p>${esc(latest.intro)}</p>
+    <div class="btns"><a class="btn hot" href="#lesson-${esc(latest.id)}">Start the lesson</a>${latest.quiz?`<a class="btn ghost" href="${esc(latest.quiz)}" target="_blank" rel="noopener">Take the quiz</a>`:''}</div></div>
+    <svg class="art" viewBox="0 0 420 300" aria-label="A clinic web page with a Book your exam button">
+      <ellipse cx="215" cy="282" rx="170" ry="12" fill="#00000030"/>
+      <rect x="30" y="20" width="360" height="250" rx="16" fill="#f7fbfb"/>
+      <rect x="30" y="20" width="360" height="34" rx="16" fill="#dbeceb"/><rect x="30" y="40" width="360" height="14" fill="#dbeceb"/>
+      <circle cx="52" cy="37" r="5" fill="#ff6a3d"/><circle cx="68" cy="37" r="5" fill="#f5c04a"/><circle cx="84" cy="37" r="5" fill="#1d8f88"/>
+      <rect x="110" y="30" width="200" height="14" rx="7" fill="#fff"/>
+      <path d="M58 110C80 80 140 80 162 110C140 140 80 140 58 110Z" fill="#1d8f88"/><circle cx="110" cy="110" r="19" fill="#fff"/><circle cx="110" cy="110" r="10" fill="#0c3442"/><circle cx="114" cy="105" r="3.5" fill="#fff"/>
+      <rect x="186" y="82" width="170" height="16" rx="5" fill="#0c3442"/><rect x="186" y="106" width="140" height="10" rx="5" fill="#b9d3d2"/><rect x="186" y="122" width="155" height="10" rx="5" fill="#b9d3d2"/>
+      <rect x="58" y="160" width="300" height="44" rx="12" fill="#ff6a3d"/><text x="208" y="188" text-anchor="middle" font-family="Manrope,sans-serif" font-weight="800" font-size="17" fill="#fff">Book your exam</text>
+      <g font-family="Manrope,sans-serif" font-size="12" font-weight="700" fill="#0c3442">
+        <rect x="58" y="220" width="92" height="30" rx="8" fill="#e3f1ef"/><text x="104" y="239" text-anchor="middle">Simple words</text>
+        <rect x="160" y="220" width="96" height="30" rx="8" fill="#e3f1ef"/><text x="208" y="239" text-anchor="middle">Easy to skim</text>
+        <rect x="266" y="220" width="92" height="30" rx="8" fill="#e3f1ef"/><text x="312" y="239" text-anchor="middle">Real doctors</text>
+      </g>
+    </svg>
+  </section>
+  <div class="stats">
+    <div class="stat"><b>${LESSONS.length}</b><span>lessons so far, across ${WEEKS.length} weeks</span></div>
+    <div class="stat"><b>${d}</b><span>lessons you've finished (video + quiz)</span></div>
+    <div class="stat"><b>3–5 min</b><span>for each quiz. Type your name and pick your team (AI, Dev, or Design) at the start.</span></div>
+  </div>
+  <h2 class="sec">How it works</h2>
+  <ol class="steps" style="max-width:820px"><li>Open a lesson and read the short summary.</li><li>Watch the lesson video right on the page.</li><li>Take the quiz in Google Forms, then tick it off here.</li></ol>
+  <h2 class="sec">Team videos</h2><p class="lead">Each team has its own videos. Open your team and type your team's passcode.</p>
+  ${teamCards()}
+  <h2 class="sec">All lessons</h2><p class="lead">Missed a week? Catch up whenever you have a few minutes.</p>
+  <div class="cards">${[...LESSONS].reverse().map(lessonCard).join('')}</div>`;
+}
+
+function lessons(q) {
+  const list = filter(q);
+  if (q) return `<h2 class="sec" style="margin-top:0">Results for “${esc(q)}”</h2>${list.length?`<div class="cards">${list.map(lessonCard).join('')}</div>`:'<div class="empty">No lessons match. Try another word.</div>'}`;
+  return `<h2 class="sec" style="margin-top:0">Lessons</h2><p class="lead">Every training, grouped by week. Each one has a short summary, a video and a quiz.</p>`
+    + [...WEEKS].reverse().map(w => { const ls = LESSONS.filter(l => l.week === w.n); return ls.length ? `<div class="week"><h3>${esc(w.label)}</h3><p>${esc(w.dates)}</p><div class="cards">${ls.map(lessonCard).join('')}</div></div>` : ''; }).join('');
+}
+
+function quizzes(q) {
+  const list = filter(q).filter(l => l.quiz);
+  return `<h2 class="sec" style="margin-top:0">Quizzes</h2><p class="lead">Each quiz has 7 easy fill-in-the-blank questions and 1 short question about your work. Please type your name and pick your team (AI, Dev, or Design) at the start.</p>
+  ${list.length ? `<div class="scroll"><table class="stack"><thead><tr><th>Lesson</th><th>Week</th><th>Time</th><th>Status</th><th>Quiz</th></tr></thead><tbody>
+  ${list.map(l => `<tr><td><a href="#lesson-${esc(l.id)}"><b>${esc(l.title)}</b></a></td><td>${esc(weekOf(l.week).label)}</td><td>${esc((l.quizInfo||[]).find(x=>/minute/.test(x))?.replace('Takes ','')||'')}</td>
+  <td><label class="tick"><input type="checkbox" data-quiz="${esc(l.id)}" ${st(l.id).quiz?'checked':''}> Done</label></td>
+  <td><a class="btn${st(l.id).quiz?' ghost':''}" href="${esc(l.quiz)}" target="_blank" rel="noopener">${st(l.id).quiz?'Open again':'Take quiz'}</a></td></tr>`).join('')}
+  </tbody></table></div>` : '<div class="empty">No quizzes match.</div>'}`;
+}
+
+function teamCards() {
+  return `<div class="cards">${TEAMS.map(t => `<a class="card tcard" href="#team-${esc(t.id)}">
+    <div class="ico">${ICON[t.id]||ICON.videos}</div>
+    <div class="meta">${canSee(t)?`<span class="tag done">Signed in</span><span class="tag">${teamCount(t)} video${teamCount(t)===1?'':'s'}</span>`:'<span class="tag lock">Passcode needed</span>'}</div>
+    <h3>${esc(t.name)}</h3><p>${esc(t.about)}</p></a>`).join('')}</div>`;
+}
+
+function teamsPage() {
+  return `<h2 class="sec" style="margin-top:0">Team videos</h2><p class="lead">Each team has its own screen recordings. Pick your team and type your team's passcode. Ask your lead if you don't have it.</p>${teamCards()}`;
+}
+
+const driveId = u => (String(u).match(/\/d\/([\w-]+)/) || [])[1];
+
+function team(id, q) {
+  const tm = TEAMS.find(x => x.id === id);
+  if (!tm) return '<div class="empty">That team was not found. <a href="#videos">See all teams</a></div>';
+  if (!canSee(tm)) return `<a class="back" href="#videos">← All teams</a>
+    <form class="login" data-login="${esc(tm.id)}" autocomplete="off">
+      <div class="ico">${ICON[tm.id]||ICON.videos}</div>
+      <h2>${esc(tm.name)} videos</h2>
+      <p>These videos are for the ${esc(tm.name)} only. Type your team's passcode to open them.</p>
+      <input type="password" name="code" placeholder="Team passcode" aria-label="${esc(tm.name)} passcode" autofocus>
+      <p class="err" aria-live="polite"></p>
+      <button class="btn hot" type="submit">Open ${esc(tm.name)} videos</button>
+    </form>`;
+  const t = q.toLowerCase();
+  const groups = tm.groups.map(g => ({...g, videos: g.videos.filter(v => !q || (g.group + ' ' + v.title).toLowerCase().includes(t))})).filter(g => g.videos.length);
+  const card = (v, i) => {
+    const did = driveId(v.url);
+    const media = v.file ? `<video class="player" controls preload="metadata" playsinline src="${esc(v.file)}#t=1"></video>`
+      : did ? `<iframe class="player" src="https://drive.google.com/file/d/${esc(did)}/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="${esc(v.title)}"></iframe>`
+      : `<a class="thumb" href="${esc(v.url)}" target="_blank" rel="noopener">${PLAY}</a>`;
+    return `<div class="card">${media}<div class="meta"><span class="tag">Part ${i + 1}</span><span class="tag">${esc(v.date)}</span>${v.length?`<span class="tag">${esc(v.length)}</span>`:''}</div><h3>${esc(v.title)}</h3>${v.url?`<p class="vnote"><a href="${esc(v.url)}" target="_blank" rel="noopener">${v.file?'Open full quality in Google Drive':'Open in Google Drive'}</a></p>`:''}</div>`;
+  };
+  return `<a class="back" href="#videos">← All teams</a>
+  <div class="tbar"><h2 class="sec" style="margin:4px 0 0">${esc(tm.name)} videos</h2><button class="btn ghost" type="button" data-signout="${esc(tm.id)}">Sign out of ${esc(tm.name)}</button></div>
+  <p class="lead">${esc(tm.about)} Press play to watch right here.</p>
+  ${groups.length ? groups.map(g => `<div class="week"><h3>${esc(g.group)}</h3><p>${g.videos.length} video${g.videos.length===1?'':'s'}${g.folder?` · <a href="${esc(g.folder)}" target="_blank" rel="noopener">Open the whole folder in Google Drive</a>`:''}</p><div class="cards">${g.videos.map(card).join('')}</div></div>`).join('') : '<div class="empty">No videos match. Try another word.</div>'}`;
+}
+
+function passcodeTool() {
+  return `<form class="login" data-hash autocomplete="off"><h2>Make a passcode</h2>
+    <p>Type a new passcode. Copy the code below it into that team's "pass" line in index.html, then save.</p>
+    <input type="text" name="code" placeholder="New passcode" aria-label="New passcode">
+    <button class="btn" type="submit">Make code</button><pre class="err" style="white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)"></pre></form>`;
+}
+
+function lesson(id) {
+  const l = LESSONS.find(x => x.id === id);
+  if (!l) return '<div class="empty">That lesson was not found. <a href="#lessons">See all lessons</a></div>';
+  const s = st(l.id), w = weekOf(l.week);
+  const i = LESSONS.indexOf(l), prev = LESSONS[i-1], next = LESSONS[i+1];
+  const body = l.sections.map(x => `<h2>${esc(x.h)}</h2>` + (x.p ? `<p>${esc(x.p)}</p>` : x.checks ? `<ul class="checks">${x.checks.map(c=>`<li>${esc(c)}</li>`).join('')}</ul>` : x.steps ? `<ol class="steps">${x.steps.map(c=>`<li>${esc(c)}</li>`).join('')}</ol>` : '')).join('');
+  return `<a class="back" href="#lessons">← All lessons</a>
+  <div class="lhead">${tags(l)}<h1>${esc(l.title)}</h1><p>${esc(l.sub)}. ${esc(w.label)} · ${esc(l.date)}</p></div>
+  <div class="lgrid">
+    <div>
+      ${player(l)}
+      <div class="body"><h2>Summary</h2><p>${esc(l.intro)}</p>${body}
+      <div class="idea"><small>The big idea</small>${esc(l.idea)}</div></div>
+    </div>
+    <div class="panel">
+      <h3>Your checklist</h3>
+      <label class="tick"><input type="checkbox" data-watch="${esc(l.id)}" ${s.watched?'checked':''}> I watched the video</label>
+      ${l.quiz ? `<label class="tick"><input type="checkbox" data-quiz="${esc(l.id)}" ${s.quiz?'checked':''}> I finished the quiz</label>
+      <h3 style="margin-top:6px">Quiz</h3><ul>${(l.quizInfo||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+      <p class="note">Type your name and pick your team (AI, Dev, or Design) at the start.</p>
+      <a class="btn hot" href="${esc(l.quiz)}" target="_blank" rel="noopener">Take the quiz</a>` : '<p class="note">The quiz for this lesson is coming soon.</p>'}
+      <div class="btns" style="margin-top:6px">${prev?`<a class="btn ghost" href="#lesson-${esc(prev.id)}">← Previous</a>`:''}${next?`<a class="btn ghost" href="#lesson-${esc(next.id)}">Next →</a>`:''}</div>
+    </div>
+  </div>`;
+}
+
+function filter(q) {
+  if (!q) return LESSONS;
+  const t = q.toLowerCase();
+  return LESSONS.filter(l => [l.title, l.sub, l.intro, l.idea, l.videoName, ...l.sections.flatMap(s => [s.h, s.p, ...(s.checks||[]), ...(s.steps||[])])].join(' ').toLowerCase().includes(t));
+}
+
+/* ---------- prompts ----------
+   To add a prompt: add a <script type="text/plain" id="prompt-NAME"> block (exact prompt text)
+   near the end of the page, then add an entry below with text:'NAME'. */
+const PROMPTS = [
+  {group:'LiveCanvas page fixes', id:'mobile', text:'mobile', title:'Mobile view fix: title first on phones', sheet:'Mobile Fix Prompt',
+   what:'On a phone, some sections show the photo before the title. That looks wrong. This prompt moves the title and words to the top and puts the photo under them. The computer (desktop) view stays exactly the same.',
+   when:['The Mobile View Check on the Site Map QA sheet says Needs Fix.','On a phone, a photo shows up above its title.','The top title hides under the menu bar, or the page slides sideways on a phone.'],
+   steps:['Open the page in LiveCanvas and copy ALL of its code.','Click Copy prompt below and paste it into Claude.','Paste the page code right under the prompt. (This prompt has no [PASTE HTML HERE] spot, so just add the code at the end.)','Claude gives back the whole page code. Copy all of it, replace everything in LiveCanvas with it, and click Save.'],
+   check:['On a phone: every section shows the title first and the photo second.','On a phone: nothing is cut off and the page does not slide sideways.','On a computer: the page looks the same as before.'],
+   tip:'The prompt asks Claude to save the file in your Downloads folder and make a preview picture. Claude can only do that when it can use your computer (like Claude Code or Cowork). In a normal Claude chat, just copy the code from its answer.'},
+  {group:'LiveCanvas page fixes', id:'hero', text:'hero', title:'Hero photo fix', sheet:'Hero Photo Fix Prompt',
+   what:'The hero is the big photo at the very top of a page. Sometimes on a big computer screen the top of the person\'s head is cut off or hidden behind the menu. On a phone, the person can be pushed to one side. This prompt fixes both, and only touches the hero.',
+   when:['The Images Check note starts with "Hero:".','On a wide screen you can\'t see the whole head, or on a phone the face is not in the middle.'],
+   steps:['Open the page in LiveCanvas and copy ALL of its code.','Click Copy prompt below and paste it into Claude.','Find [PASTE HTML HERE] at the bottom and paste the page code there.','Copy the full code Claude gives back, replace everything in LiveCanvas with it, and click Save.'],
+   check:['On a wide computer screen (1920px and up): the whole head shows below the menu.','On a phone: the person\'s face is in the middle of the photo.'],
+   tip:'Run this one by itself. Don\'t mix it with the Mobile view fix in the same chat. Do one, save, then do the other.'},
+  {group:'LiveCanvas page fixes', id:'underline', text:'underline', title:'Headline underline fix', sheet:'Headline Underline Fix Prompt',
+   what:'Some headings have an orange line under a few words. When the line goes under two or more words, each word sometimes gets its own little line. Then there are gaps between them, and they can sit at different heights. This prompt turns them into one smooth line.',
+   when:['A heading\'s orange underline is broken into pieces, with gaps between the words.','The pieces of the line are not at the same height.'],
+   steps:['Open the page in LiveCanvas and copy ALL of its code.','Click Copy prompt below and paste it into Claude.','Find [PASTE HTML HERE] at the bottom and paste the page code there.','Copy the full code Claude gives back, replace everything in LiveCanvas with it, and click Save.'],
+   check:['On a computer: each underlined heading has one unbroken orange line.','On a phone: if the heading wraps onto two lines, each line of words has its own line under it.'],
+   tip:'The prompt uses "ludwick" as an example name. You don\'t need to change it. Claude swaps in the site\'s own name by itself.'},
+  {group:'Fix by hand (no prompt needed)', id:'caps', title:'Heading capitals fix', sheet:'Heading Capitals Fix',
+   what:'Small words in headings like "for", "and", "an", "to" and "the" should be lowercase. Some headings make every word start with a capital letter, so you see "For" instead of "for". You can fix this yourself in LiveCanvas, so you don\'t need Claude for it.',
+   when:['A heading shows small words with a capital letter, like "Treatment For Dry Eye".'],
+   steps:['Open the page and click Edit with LiveCanvas.','Click the heading.','In the pink Block menu, click HTML Editor.','Delete only text-capitalize from the code. Before: text-dark text-capitalize m-0. After: text-dark m-0.','Check the heading. If you still see "For", change it to "for" in the heading text.','Click Save. Do this for each heading with the problem.'],
+   check:['The small words in the heading are now lowercase.'],
+   tip:'Keep all the other classes (like text-dark, m-0 and lc-block), because they control the style and spacing. Don\'t change Global CSS, because that changes every page. If the capital letters are still there, send the page link to your lead.'}
+];
+const promptText = p => p.text ? (document.getElementById('prompt-' + p.text)?.textContent || '').replace(/^\n/, '').replace(/\s+$/, '') : '';
+
+function prompts(q) {
+  const t = q.toLowerCase();
+  const list = PROMPTS.filter(p => !q || [p.group, p.title, p.what, ...p.when, ...p.steps, ...p.check, p.tip, promptText(p)].join(' ').toLowerCase().includes(t));
+  const groups = [...new Set(list.map(p => p.group))];
+  const card = p => {
+    const txt = promptText(p), lines = txt.split('\n').length;
+    return `<article class="pcard" id="p-${esc(p.id)}">
+    <div class="meta"><span class="tag">${p.text ? 'Prompt for Claude' : 'No prompt needed'}</span><span class="tag">From the "${esc(p.sheet)}" tab</span></div>
+    <h3>${esc(p.title)}</h3>
+    <h4>What it fixes</h4><p>${esc(p.what)}</p>
+    <h4>Use it when</h4><ul class="checks">${p.when.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <h4>How to use it</h4><ol class="steps">${p.steps.map(x => `<li>${esc(x)}</li>`).join('')}</ol>
+    <h4>Check after you save</h4><ul class="checks">${p.check.map(x => `<li>${esc(x)}</li>`).join('')}</ul>
+    <p class="tip"><b>Good to know:</b> ${esc(p.tip)}</p>
+    ${p.text ? `<div class="pbox"><div class="pbar"><b>The prompt (${lines} lines, copy it exactly)</b><span class="btns"><button class="btn ghost" type="button" data-more="${esc(p.id)}">Show all</button><button class="btn hot" type="button" data-copy="${esc(p.text)}">Copy prompt</button></span></div><pre tabindex="0">${esc(txt)}</pre></div>` : ''}
+  </article>`;
+  };
+  return `<h2 class="sec" style="margin-top:0">Prompts</h2>
+  <p class="lead">Ready-made prompts that fix common problems on LiveCanvas pages. Copy ALL the code of a page or article in LiveCanvas, give it to Claude with the right prompt, then put the fixed code back.</p>
+  <ol class="steps" style="max-width:820px"><li>Open the page or article in LiveCanvas and copy ALL of its code.</li><li>Pick the prompt for the problem you see. Click Copy prompt and paste it into Claude, then paste the page code with it.</li><li>Copy the whole code Claude gives back, replace everything in LiveCanvas with it, and click Save.</li><li>Open the live page and check it. Use one prompt at a time.</li></ol>
+  <p class="lead"><a href="https://docs.google.com/spreadsheets/d/1P2SOcCtZyqySDoToYT9FAH9GEmzpmdC_/edit" target="_blank" rel="noopener">Open the Site Map QA spreadsheet</a> · Never change the prompt text. Only paste your page code where it says.</p>
+  ${groups.length ? groups.map(g => `<div class="week"><h3>${esc(g)}</h3><div class="plist">${list.filter(p => p.group === g).map(card).join('')}</div></div>`).join('') : '<div class="empty">No prompts match. Try another word.</div>'}`;
+}
+
+function copyText(s) {
+  if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(s).catch(() => fallbackCopy(s));
+  return Promise.resolve(fallbackCopy(s));
+}
+function fallbackCopy(s) {
+  const ta = document.createElement('textarea');
+  ta.value = s; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0';
+  document.body.appendChild(ta); ta.select();
+  let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+  ta.remove();
+  if (!ok) throw new Error('copy failed');
+}
+
+/* ---------- router ---------- */
+function render() {
+  const route = (location.hash || '#home').slice(1) || 'home';
+  const q = $('#q').value.trim();
+  side(route);
+  let html;
+  if (route.startsWith('lesson-')) html = lesson(route.slice(7));
+  else if (route === 'quizzes') html = quizzes(q);
+  else if (route === 'videos') html = teamsPage();
+  else if (route.startsWith('team-')) html = team(route.slice(5), q);
+  else if (route === 'passcode') html = passcodeTool();
+  else if (route === 'prompts') html = prompts(q);
+  else if (route === 'lessons' || q) html = lessons(q);
+  else html = home();
+  $('#view').innerHTML = html;
+  document.body.classList.remove('open');
+}
+
+window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
+$('#q').addEventListener('input', () => { const r = location.hash.slice(1); if (r.startsWith('lesson-')) location.hash = 'lessons'; else render(); });
+$('#view').addEventListener('change', e => {
+  const t = e.target, id = t.dataset.watch || t.dataset.quiz;
+  if (!id) return;
+  prog[id] = {...st(id), [t.dataset.watch ? 'watched' : 'quiz']: t.checked};
+  save(); render();
+});
+$('#view').addEventListener('click', e => {
+  const cp = e.target.closest('[data-copy]');
+  if (cp) {
+    const p = PROMPTS.find(x => x.text === cp.dataset.copy), pre = cp.closest('.pbox').querySelector('pre');
+    copyText(promptText(p)).then(() => { cp.textContent = 'Copied!'; setTimeout(() => cp.textContent = 'Copy prompt', 2000); })
+      .catch(() => { cp.closest('.pbox').classList.add('full'); getSelection().selectAllChildren(pre); cp.textContent = 'Press Ctrl+C to copy'; });
+    return;
+  }
+  const so = e.target.closest('[data-signout]');
+  if (so) { delete access[so.dataset.signout]; saveAccess(); render(); return; }
+  const mo = e.target.closest('[data-more]');
+  if (mo) { const b = mo.closest('.pbox'); b.classList.toggle('full'); mo.textContent = b.classList.contains('full') ? 'Show less' : 'Show all'; return; }
+  const a = e.target.closest('a.video');
+  if (a) { const id = a.dataset.id; prog[id] = {...st(id), watched:true}; save(); setTimeout(render, 300); }
+});
+$('#view').addEventListener('ended', e => {
+  const v = e.target;
+  if (v.tagName === 'VIDEO' && v.dataset.id && !st(v.dataset.id).watched) { prog[v.dataset.id] = {...st(v.dataset.id), watched:true}; save(); render(); }
+}, true);
+$('#view').addEventListener('submit', e => {
+  const f = e.target, code = f.elements.code.value.trim();
+  e.preventDefault();
+  if ('hash' in f.dataset) { f.querySelector('.err').textContent = code ? sha256(code) : ''; return; }
+  const tm = TEAMS.find(x => x.id === f.dataset.login);
+  if (!tm) return;
+  if (code && sha256(code) === tm.pass) { access[tm.id] = tm.pass; saveAccess(); render(); }
+  else { f.querySelector('.err').textContent = 'That passcode is not right. Try again or ask your lead.'; f.elements.code.select(); }
+});
+$('#menu').addEventListener('click',() => document.body.classList.add('open'));
+$('#scrim').addEventListener('click', () => document.body.classList.remove('open'));
+render();
+}
+</script>
+</body>
+</html>
