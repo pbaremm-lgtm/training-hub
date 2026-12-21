@@ -1,0 +1,78 @@
+{
+ "id": "safe-permissions",
+ "team": "avner",
+ "group": "Memory, planning and safety",
+ "hub_title": "Safe autonomy: allow list, MCP permissions, YOLO mode and git worktrees",
+ "part": 5,
+ "series": "AVNER AI TRAINING",
+ "short": "Permissions and YOLO mode",
+ "title1": "Safe",
+ "title2": "autonomy",
+ "chapters": [
+  "The problem",
+  "Allow list",
+  "MCP tools",
+  "YOLO mode",
+  "Parallel work"
+ ],
+ "sources": [
+  "Drive: Avner/AI Training/Scaling_Claude_Safely.mp4 (transcript)",
+  "Claude Code docs: permissions, dev containers"
+ ],
+ "slides": [
+  {
+   "ch": null,
+   "kind": "title",
+   "say": "Part 5 of Avner AI Training. Claude Code asks before it does most things. That keeps you safe, but it can also slow you down. In this lesson you will learn how to give Claude more freedom without giving up control."
+  },
+  {
+   "ch": 1,
+   "kick": "1 · THE PROBLEM",
+   "title": "Two extremes, and a safe middle",
+   "body": "<div class=\"grid c3\"><div class=\"card bad\"><h3>Ask every time</h3><p>Safe, but slow. You hover over the terminal and click yes all day.</p></div><div class=\"card bad\"><h3>No limits</h3><p>Fast, but one wrong command could delete files you need.</p></div><div class=\"card good\"><h3>Guided autonomy</h3><p>Allow the safe actions. Keep a gate on the risky ones.</p></div></div>",
+   "say": "By default, Claude asks before it runs most shell commands, even small ones like ls. That is safe, but if you click yes all day, you are not really working with an autonomous helper. You are babysitting a fast intern. The other extreme, no limits, is risky. One misunderstood prompt could delete files you need. Our goal is the safe middle."
+  },
+  {
+   "ch": 2,
+   "kick": "2 · ALLOW LIST",
+   "title": "Allow the safe commands in settings.local.json",
+   "body": "<div class=\"split\"><div class=\"term \"><div class=\"tbar\"><i></i><i></i><i></i><span>.claude/settings.local.json</span></div><pre>{\n  \"permissions\": {\n    \"allow\": [\n      \"Bash(ls *)\",\n      \"Bash(grep *)\",\n      \"Bash(mkdir *)\",\n      \"Bash(python *)\"\n    ],\n    \"deny\": [\n      \"Read(./.env)\"\n    ]\n  }\n}</pre></div><div class=\"stack\"><div class=\"card \"><h3>Allow</h3><p>Searching, listing, and making folders. Claude no longer stops to ask.</p></div><div class=\"card \"><h3>Deny</h3><p>Rules that always block, such as reading your secrets file. Deny wins over allow.</p></div><div class=\"card \"><h3>Local file</h3><p>settings.local.json is for you. It is not shared with the team.</p></div></div></div>",
+   "say": "You set this up in a file called settings dot local dot json, inside your project's dot claude folder. In the allow list, put commands that are safe, like grep, ls, making folders, and running Python. Claude will run them without asking. The deny list holds rules that always block, such as reading your secrets file. When the two disagree, deny wins. And because it is a local file, it is just for you, not shared with the team."
+  },
+  {
+   "ch": 2,
+   "kick": "2 · ALLOW LIST",
+   "title": "What never goes on the allow list",
+   "body": "<div class=\"grid c2\"><div class=\"card bad\"><h3>Leave rm off</h3><p>Never auto-allow deleting. You should always get the final say before a file is removed.</p></div><div class=\"card bad\"><h3>Never Bash(*)</h3><p>A star allows every command with no questions asked. That is far too broad.</p></div></div><div class=\"callout info\">Rule of thumb: allow commands that only read or add. Ask first for anything that deletes or sends.</div>",
+   "say": "Now the part that matters most. Never put a delete command like rm on the allow list. You always want the final say before a file is removed. And never allow Bash with a star. That one rule lets Claude run any command at all, with no questions. A good rule of thumb is this. Allow commands that only read or add. Ask first for anything that deletes or sends."
+  },
+  {
+   "ch": 3,
+   "kick": "3 · MCP TOOLS",
+   "title": "Allow an MCP server by its name",
+   "body": "<div class=\"split\"><div class=\"term \"><div class=\"tbar\"><i></i><i></i><i></i><span>settings.local.json</span></div><pre>\"allow\": [\n  \"mcp__serena\",\n  \"mcp__archon\"\n]</pre></div><div class=\"stack\"><div class=\"card \"><h3>One line per server</h3><p>Claude can call any tool from that server without a prompt.</p></div><div class=\"card \"><h3>Why it helps</h3><p>A deep code search can make hundreds of tool calls. You are not pinged for each one.</p></div><div class=\"callout warn\">Serena and Archon come from other people. Allow only servers you trust.</div></div></div>",
+   "say": "MCP servers add new tools to Claude, and by default, Claude asks before each tool call. To change that, add the server's name to the allow list, like mcp underscore underscore serena. Now a big code search can run hundreds of tool calls without pinging you once. Only do this for servers you trust, because you are giving them room to act."
+  },
+  {
+   "ch": 4,
+   "kick": "4 · YOLO MODE",
+   "title": "YOLO mode = bypass permissions",
+   "body": "<div class=\"term \"><div class=\"tbar\"><i></i><i></i><i></i><span>Terminal</span></div><pre>$ claude --dangerously-skip-permissions</pre></div><div class=\"grid c2\"><div class=\"card good\"><h3>Inside a container</h3><p>A dev container gives strict isolation. Your own computer stays protected.</p></div><div class=\"card bad\"><h3>On your own computer</h3><p>Claude could delete real files with no warning.</p></div></div><div class=\"callout info\">Use the dev container Anthropic provides for VS Code. Accept the bypass warning only after you are inside it.</div>",
+   "say": "Sometimes you want Claude to run everything with no questions at all. That is YOLO mode. Its official name is bypass permissions, and you start it with the flag dangerously skip permissions. The name is a warning. Never use it on your own computer with real files. Use it only inside an isolated dev container, like the one Anthropic provides for VS Code. Open the container, and only then accept the bypass warning."
+  },
+  {
+   "ch": 5,
+   "kick": "5 · PARALLEL WORK",
+   "title": "Git worktrees: several agents, no collisions",
+   "body": "<div class=\"tree\"><div class=\"root\">main</div><div class=\"branches\"><div class=\"b\">~/trees/v1</div><div class=\"b\">~/trees/v2</div><div class=\"b\">~/trees/v3</div></div></div><div class=\"stack2\"><div class=\"card \"><h3>What it is</h3><p>A git feature. Each branch gets its own folder, so agents cannot overwrite each other.</p></div><div class=\"card \"><h3>The payoff</h3><p>Run three agents on the same feature, in the same container. Keep the best result and delete the rest.</p></div></div>",
+   "say": "Once your safety is set, you can go further with git worktrees. A worktree gives each branch its own separate folder. So you can run three agents on the same feature at the same time, and they cannot overwrite each other. A custom command can set up the folders for you. When they finish, review the results, keep the best one, and merge it. Keep the containers on. Parallel agents with YOLO mode are only safe inside isolation."
+  },
+  {
+   "ch": null,
+   "kind": "recap",
+   "title": "Recap",
+   "body": "<div class=\"recap\"><div class=\"rrow\"><div class=\"num\">1</div><div class=\"rt\">Allow list</div><code>settings.local.json</code><div class=\"rd\">safe commands, no prompts</div></div><div class=\"rrow\"><div class=\"num\">2</div><div class=\"rt\">Never</div><code>rm, Bash(*)</code><div class=\"rd\">keep the final say on deletes</div></div><div class=\"rrow\"><div class=\"num\">3</div><div class=\"rt\">MCP</div><code>mcp__serena</code><div class=\"rd\">allow trusted servers by name</div></div><div class=\"rrow\"><div class=\"num\">4</div><div class=\"rt\">YOLO</div><code>bypass permissions</code><div class=\"rd\">only inside a dev container</div></div><div class=\"rrow\"><div class=\"num\">5</div><div class=\"rt\">Worktrees</div><code>v1, v2, v3</code><div class=\"rd\">parallel agents, merge the best</div></div></div>",
+   "say": "Let's recap. Put safe commands on the allow list. Never allow delete commands or Bash with a star. Allow MCP servers by name, but only ones you trust. Use YOLO mode only inside a dev container. And use git worktrees to run agents side by side, then merge the best result."
+  }
+ ]
+}

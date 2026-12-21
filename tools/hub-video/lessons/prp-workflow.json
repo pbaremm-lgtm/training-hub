@@ -1,0 +1,93 @@
+{
+ "id": "prp-workflow",
+ "team": "avner",
+ "group": "Memory, planning and safety",
+ "hub_title": "PRP workflow: define, generate and execute a feature in one clean run",
+ "part": 4,
+ "series": "AVNER AI TRAINING",
+ "short": "PRP workflow",
+ "title1": "PRP",
+ "title2": "workflow",
+ "chapters": [
+  "Why PRP",
+  "initial.md",
+  "Generate",
+  "Execute",
+  "Tools",
+  "Checks"
+ ],
+ "sources": [
+  "Drive: Avner/AI Training/PRP_Context_Engineering_Blueprint.pptx (12 slides)",
+  "Drive: Avner/AI Training/Context_engineering_with_the_PRP_framework.m4a"
+ ],
+ "slides": [
+  {
+   "ch": null,
+   "kind": "title",
+   "say": "Part 4 of Avner AI Training. A PRP is a Product Requirement Prompt. It is a simple way to build a whole feature in one clean run. In this lesson we will cover why it works, the three steps, the tools that help, and how the work gets checked."
+  },
+  {
+   "ch": 1,
+   "kick": "1 · WHY PRP",
+   "title": "Better prompts are not enough",
+   "body": "<table class=\"cmp\"><tr><th></th><th>Standard prompting</th><th class=\"g\">Context engineering</th></tr><tr><td>Context</td><td>Chat history. Details get dropped in big projects.</td><td class=\"g\">Files hold the facts. Claude sees the whole picture.</td></tr><tr><td>Speed</td><td>Many rounds of fixing</td><td class=\"g\">Close to one pass</td></tr><tr><td>Results</td><td>Varies a lot</td><td class=\"g\">Steady, guided by clear rules</td></tr><tr><td>Your role</td><td>Babysitter and debugger</td><td class=\"g\">Planner and reviewer</td></tr></table>",
+   "say": "Prompting in a chat has limits. The chat history is crowded, details get dropped, and you end up fixing things round after round. Context engineering changes your job. Instead of babysitting, you prepare the facts in files, so Claude sees the whole picture and gets much closer to the right result on the first pass. You become the planner and the reviewer."
+  },
+  {
+   "ch": 1,
+   "kick": "1 · WHY PRP",
+   "title": "Three steps: define, generate, execute",
+   "body": "<div class=\"grid c3\"><div class=\"card \"><div class=\"num\">1</div><h3>Define</h3><p>You write initial.md: what to build, with examples and links.</p><div class=\"tag\">initial.md</div></div><div class=\"card \"><div class=\"num\">2</div><h3>Generate</h3><p>Claude researches and writes one detailed plan, the PRP.</p><div class=\"tag\">/generate-prp</div></div><div class=\"card \"><div class=\"num\">3</div><h3>Execute</h3><p>A fresh chat reads the PRP and builds the feature.</p><div class=\"tag\">/execute-prp</div></div></div><div class=\"callout warn\">/generate-prp and /execute-prp are custom commands from the community PRP template. They are not built into Claude Code. Copy the template's command files into .claude/commands.</div>",
+   "say": "The PRP method has three steps. Define, generate, and execute. You write a file called initial dot m d. Claude turns it into a detailed plan. Then a fresh chat builds the feature from that plan. One important note. The commands generate PRP and execute PRP are custom commands from the community PRP template. They are not built into Claude Code, so you copy the template's command files into your commands folder first."
+  },
+  {
+   "ch": 2,
+   "kick": "2 · INITIAL.MD",
+   "title": "Step 1: write initial.md",
+   "body": "<div class=\"grid c5\"><div class=\"card \"><div class=\"num\">1</div><h3>Core feature</h3><p>One clear sentence about what you want.</p></div><div class=\"card \"><div class=\"num\">2</div><h3>Examples</h3><p>Paths to files that show the style you want.</p></div><div class=\"card \"><div class=\"num\">3</div><h3>Documentation</h3><p>Links Claude should read for the newest rules.</p></div><div class=\"card \"><div class=\"num\">4</div><h3>Tools and limits</h3><p>Libraries to use, and ones to avoid.</p></div><div class=\"card \"><div class=\"num\">5</div><h3>Do not do</h3><p>Clear DO NOT rules for this feature.</p></div></div>",
+   "say": "Step one is the initial file. It has five parts. The core feature, in one clear sentence. Examples, which are paths to files that show the style you want. Documentation, which are links Claude should read to get the newest rules. The tools and limits, such as libraries to use. And a short list of things not to do. The more specific you are here, the fewer wrong guesses Claude makes."
+  },
+  {
+   "ch": 3,
+   "kick": "3 · GENERATE",
+   "title": "Step 2: generate the PRP",
+   "body": "<div class=\"split\"><div class=\"funnel\"><div class=\"fin\"><span>initial.md</span><span>Docs</span><span>PRP template</span><span>Code search</span></div><div class=\"fcore\">/generate-prp</div><div class=\"fout\">The PRP</div></div><div class=\"stack\"><div class=\"card \"><h3>Research first</h3><p>Claude reads your links and examples, then folds it all into one plan.</p></div><div class=\"callout warn\">Read the PRP before you run it. A person should be able to build the feature from it alone.</div></div></div>",
+   "say": "Step two is generate. Claude reads your file, follows your links, studies your example code, and mixes it all with the PRP template. Out comes one detailed plan. This is the moment for a human check. Read the PRP before you run it. It should be clear enough that a person could build the feature from it alone."
+  },
+  {
+   "ch": 3,
+   "kick": "3 · GENERATE",
+   "title": "What is inside a PRP",
+   "body": "<div class=\"grid c4\"><div class=\"card \"><div class=\"num\">1</div><h3>Core principles</h3><p>Rules that fit your tech stack.</p></div><div class=\"card \"><div class=\"num\">2</div><h3>Task steps</h3><p>The feature split into small steps you can test.</p></div><div class=\"card \"><div class=\"num\">3</div><h3>Validation loops</h3><p>Tests to write and run before Claude says it is done.</p></div><div class=\"card \"><div class=\"num\">4</div><h3>Final checklist</h3><p>A list to check against the original request.</p></div></div>",
+   "say": "A good PRP has four parts. Core principles, which are rules for your tech stack. Task steps, which split the feature into small pieces you can test. Validation loops, which tell Claude to write and run tests before it says it is done. And a final checklist to compare against your original request."
+  },
+  {
+   "ch": 4,
+   "kick": "4 · EXECUTE",
+   "title": "Step 3: execute in a fresh chat",
+   "body": "<div class=\"grid c4\"><div class=\"card \"><div class=\"num\">1</div><h3>Clear</h3><p>Run /clear so old chat does not get in the way.</p><div class=\"tag\">/clear</div></div><div class=\"card \"><div class=\"num\">2</div><h3>Load</h3><p>Run /execute-prp with the PRP file.</p><div class=\"tag\">/execute-prp</div></div><div class=\"card \"><div class=\"num\">3</div><h3>Build</h3><p>Claude reads the examples, looks things up, and may start sub-agents.</p></div><div class=\"card \"><div class=\"num\">4</div><h3>Deliver</h3><p>A working feature, with tests, and little hand-holding.</p></div></div>",
+   "say": "Step three is execute. First, clear the chat, so old talk does not get in the way. Next, run the execute command with your PRP file. Claude then reads the examples, looks things up, and can start sub-agents to help. At the end you get a working feature, with tests, and far less hand-holding than a normal chat."
+  },
+  {
+   "ch": 5,
+   "kick": "5 · TOOLS",
+   "title": "Two helper servers, both third party",
+   "body": "<div class=\"grid c2\"><div class=\"card \"><h3>Archon</h3><p>A knowledge and task manager. It searches documentation and keeps track of the work across sessions.</p><div class=\"tag\">MCP server</div></div><div class=\"card \"><h3>Serena</h3><p>Smart code search. It finds the exact pieces of code Claude needs, better than reading whole files.</p><div class=\"tag\">MCP server</div></div></div><div class=\"term \"><div class=\"tbar\"><i></i><i></i><i></i><span>settings.local.json</span></div><pre>\"allow\": [\"mcp__archon\", \"mcp__serena\"]</pre></div><div class=\"callout warn\">Both are made by other people, not Anthropic. Install only servers you trust.</div>",
+   "say": "Two servers often go with PRP work. Archon manages knowledge and tasks. Serena finds the exact pieces of code Claude needs. Both are made by other people, not by Anthropic, so install only servers you trust. To stop Claude from asking about every tool call, add their names to the allow list in your local settings file."
+  },
+  {
+   "ch": 6,
+   "kick": "6 · CHECKS",
+   "title": "A second agent tests the work",
+   "body": "<div class=\"split\"><div class=\"duo\"><div class=\"agent a1\"><b>Main agent</b><small>sees the whole job</small></div><div class=\"arrows\"><span>hands off tests</span><span>returns results</span></div><div class=\"agent a2\"><b>Test sub-agent</b><small>own clean context</small></div></div><div class=\"stack\"><div class=\"card \"><h3>Why it works</h3><p>The tester starts fresh, writes tests, and keeps fixing until they pass.</p></div><div class=\"card \"><h3>Keep CLAUDE.md lean</h3><p>Put global rules there. Put deep detail in separate files.</p></div></div></div>",
+   "say": "The last piece is checking. The main agent can hand testing to a sub-agent with its own clean context. That tester writes tests and keeps fixing until they pass, then hands the result back. Keep your CLAUDE.md lean, with global rules only, and put deep details in separate files."
+  },
+  {
+   "ch": null,
+   "kind": "recap",
+   "title": "Recap",
+   "body": "<div class=\"recap\"><div class=\"rrow\"><div class=\"num\">1</div><div class=\"rt\">Define</div><code>initial.md</code><div class=\"rd\">feature, examples, docs, limits</div></div><div class=\"rrow\"><div class=\"num\">2</div><div class=\"rt\">Generate</div><code>/generate-prp</code><div class=\"rd\">custom command, read the plan</div></div><div class=\"rrow\"><div class=\"num\">3</div><div class=\"rt\">Execute</div><code>/clear + /execute-prp</code><div class=\"rd\">fresh chat builds it</div></div><div class=\"rrow\"><div class=\"num\">4</div><div class=\"rt\">Tools</div><code>Archon, Serena</code><div class=\"rd\">third-party MCP servers</div></div><div class=\"rrow\"><div class=\"num\">5</div><div class=\"rt\">Check</div><code>test sub-agent</code><div class=\"rd\">tests before done</div></div></div>",
+   "say": "Let's recap. Define your feature in initial dot m d. Generate the PRP, and read it. Execute in a fresh chat. Use helper servers if you trust them. And let a test sub-agent check the work before you call it done."
+  }
+ ]
+}

@@ -1,0 +1,43 @@
+{
+ "_note": "Which team-folder files are already on the hub or were skipped on purpose. Keys are paths under the scan root. scan.py reads this and --mark updates it.",
+ "Avner/AI Training/Claude_Code_Masterclass.mp4": {
+  "status": "on-hub",
+  "video": "claude-code-masterclass"
+ },
+ "Avner/AI Training/Mastering_Agentic_Loops.pptx": {
+  "status": "on-hub",
+  "video": "claude-code-agentic-loops"
+ },
+ "Avner/AI Training/The_Persistent_AI_Index.pptx": {
+  "status": "on-hub",
+  "video": "persistent-memory"
+ },
+ "Avner/AI Training/PRP_Context_Engineering_Blueprint.pptx": {
+  "status": "on-hub",
+  "video": "prp-workflow"
+ },
+ "Avner/AI Training/Context_engineering_with_the_PRP_framework.m4a": {
+  "status": "on-hub",
+  "video": "prp-workflow"
+ },
+ "Avner/AI Training/Scaling_Claude_Safely.mp4": {
+  "status": "on-hub",
+  "video": "safe-permissions"
+ },
+ "Avner/AI Training/Engineering_AI_Context.pptx": {
+  "status": "skipped",
+  "reason": "Almost every slide repeats another deck (audit, Dec 2026)"
+ },
+ "Avner/AI Training/Orchestrating_Claude.pptx": {
+  "status": "skipped",
+  "reason": "Same scope as the masterclass video (audit, Dec 2026)"
+ },
+ "Avner/AI Training/The_Architect_and_The_Engineer.pptx": {
+  "status": "skipped",
+  "reason": "Repeats PRP, sub-agents, loops. Has wrong model names (audit, Dec 2026)"
+ },
+ "Avner/AI Training/The_Autonomous_Terminal.pptx": {
+  "status": "skipped",
+  "reason": "Opinion piece with unsourced claims (audit, Dec 2026)"
+ }
+}

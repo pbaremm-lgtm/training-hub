@@ -1,0 +1,36 @@
+{
+ "id": "example-lesson",
+ "team": "avner",
+ "group": "Examples",
+ "hub_title": "Example: how a lesson file looks",
+ "part": 99,
+ "series": "AVNER AI TRAINING",
+ "short": "Example lesson",
+ "title1": "Example",
+ "title2": "lesson",
+ "chapters": ["First idea", "Second idea"],
+ "sources": ["Describe where each fact came from. Required."],
+ "slides": [
+  {"kind": "title", "say": "This is an example lesson. It shows the slide types you can use. Keep each slide to one idea."},
+  {"ch": 1, "kick": "1 · FIRST IDEA", "title": "Cards show steps or ideas",
+   "body": [
+    {"type": "cards", "cols": 3, "items": [
+      {"title": "Step one", "desc": "Say what to do in a short sentence.", "num": 1, "tag": "/command"},
+      {"title": "Step two", "desc": "Keep each card to two lines.", "num": 2},
+      {"title": "Step three", "desc": "Use three or four cards at most.", "num": 3}
+    ]},
+    {"type": "callout", "kind": "warn", "text": "Use a warning box for the one thing people must not miss."}
+   ],
+   "say": "Cards are good for steps. Give each card a short title and one plain sentence. Use a warning box for the one thing people must not miss."},
+  {"ch": 2, "kick": "2 · SECOND IDEA", "title": "Code boxes show real text",
+   "body": [
+    {"type": "split",
+     "left": [{"type": "term", "label": "settings.json", "code": "{\n  \"example\": true\n}"}],
+     "right": [{"type": "cards", "cols": 1, "items": [{"title": "Explain it", "desc": "Point out the one line that matters."}]}]}
+   ],
+   "say": "A code box shows the exact text people will type or see. Put a short explanation beside it, so people know which line matters."},
+  {"kind": "recap", "title": "Recap",
+   "body": [{"type": "recap", "rows": [["Cards", "cards", "steps and ideas"], ["Code box", "term", "exact text"]]}],
+   "say": "Let's recap. Use cards for steps, and code boxes for exact text. Then check the contact sheet before you add the video to the hub."}
+ ]
+}

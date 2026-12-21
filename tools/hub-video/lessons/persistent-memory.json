@@ -1,0 +1,86 @@
+{
+ "id": "persistent-memory",
+ "team": "avner",
+ "group": "Memory, planning and safety",
+ "hub_title": "Persistent memory: CLAUDE.md, changelog, plan then clear, hooks and custom commands",
+ "part": 3,
+ "series": "AVNER AI TRAINING",
+ "short": "Persistent memory",
+ "title1": "Persistent",
+ "title2": "memory",
+ "chapters": [
+  "Why files",
+  "CLAUDE.md",
+  "changelog.md",
+  "Plan, clear",
+  "Hooks",
+  "Commands"
+ ],
+ "sources": [
+  "Drive: Avner/AI Training/The_Persistent_AI_Index.pptx (13 slides, read in the Drive viewer)",
+  "Claude Code docs: memory (CLAUDE.md), hooks, plan mode"
+ ],
+ "slides": [
+  {
+   "ch": null,
+   "kind": "title",
+   "say": "Part 3 of Avner AI Training. Claude forgets everything when a session ends. In this lesson you will learn how to give it a memory that lives in files. We will cover why files help, the CLAUDE.md file, a changelog, the plan then clear routine, hooks, and custom commands."
+  },
+  {
+   "ch": 1,
+   "kick": "1 · WHY FILES",
+   "title": "A long chat gets worse. Files do not.",
+   "body": "<div class=\"grid c2\"><div class=\"card bad\"><h3>Chat memory</h3><p>Gone after /clear<br>Gets crowded as it fills<br>Counts toward your usage on every turn</p></div><div class=\"card good\"><h3>File memory</h3><p>Lives on your disk<br>Read only when needed<br>Stays exactly as you wrote it</p></div></div><div class=\"callout info\">Claude has no memory between sessions. Whatever matters has to be written down.</div>",
+   "say": "Claude has no memory between sessions. Inside one session, it only sees what fits in its context window. As that window fills up, answers can get less sharp, and old details can be squeezed out when the chat is compacted. The fix is simple. Keep the important facts in files on your disk, and clear the chat often. Files do not fade."
+  },
+  {
+   "ch": 1,
+   "kick": "1 · WHY FILES",
+   "title": "Four parts, four jobs",
+   "body": "<div class=\"grid c4\"><div class=\"card \"><div class=\"num\">1</div><h3>CLAUDE.md</h3><p>The rules. Claude reads it at the start of every session.</p></div><div class=\"card \"><div class=\"num\">2</div><h3>changelog.md</h3><p>What has been done, decided, and left open.</p></div><div class=\"card \"><div class=\"num\">3</div><h3>.claude/tasks/</h3><p>Plans for what comes next.</p></div><div class=\"card \"><div class=\"num\">4</div><h3>settings.json</h3><p>Hooks that run small actions for you.</p></div></div>",
+   "say": "Think of your project folder as the brain. CLAUDE.md holds the rules. A changelog holds what has happened so far. A tasks folder holds plans for what comes next. And hooks, which live in your settings file, run small actions for you automatically."
+  },
+  {
+   "ch": 2,
+   "kick": "2 · CLAUDE.MD",
+   "title": "Keep CLAUDE.md under 200 lines",
+   "body": "<div class=\"split\"><div class=\"term \"><div class=\"tbar\"><i></i><i></i><i></i><span>CLAUDE.md</span></div><pre># Project rules\n\n## Commands\n- Build: npm run build\n- Test:  npm test\n\n## Rules\n- Use 2-space indents\n- Read changelog.md first\n- Details: @docs/auth_rules.md</pre></div><div class=\"stack\"><div class=\"card \"><h3>The litmus test</h3><p>Would Claude make a mistake without this line? If not, delete it.</p></div><div class=\"card \"><h3>Fix it once</h3><p>After a mistake, say: update CLAUDE.md so this does not happen again.</p></div><div class=\"card \"><h3>Split big topics</h3><p>Rule files in .claude/rules can name the paths they cover, so they load only there.</p></div></div></div>",
+   "say": "Claude reads CLAUDE.md at the start of every session. Keep it under 200 lines, because longer files use more context and get followed less. Use the litmus test on every line. Would Claude make a mistake without it? If not, delete it. When Claude does make a mistake, tell it to update CLAUDE.md so it does not happen again. For big topics, move the details into their own files. Rule files can name the paths they cover, so they load only when Claude works there."
+  },
+  {
+   "ch": 3,
+   "kick": "3 · CHANGELOG.MD",
+   "title": "Write, wipe, read",
+   "body": "<div class=\"grid c3\"><div class=\"card \"><div class=\"num\">1</div><h3>The write</h3><p>After a big step, ask Claude to update changelog.md: what was built, what was decided, what is still broken.</p><div class=\"tag\">changelog.md</div></div><div class=\"card \"><div class=\"num\">2</div><h3>The wipe</h3><p>Type /clear. The chat empties and the context starts fresh.</p><div class=\"tag\">/clear</div></div><div class=\"card \"><div class=\"num\">3</div><h3>The read</h3><p>In the new chat, tell Claude to read changelog.md. It picks up where you stopped.</p><div class=\"tag\">read changelog.md</div></div></div><div class=\"callout info\">changelog.md is just a name we chose. Claude only reads it if you ask, or if CLAUDE.md tells it to.</div>",
+   "say": "Here is the routine. First, write. After a big step, ask Claude to update changelog.md with what was built, what was decided, and any bugs left open. Second, wipe. Type slash clear to empty the chat. Third, read. In the new chat, tell Claude to read changelog.md, and it picks up right where you stopped. One note. The name changelog is just a choice we made. Claude only reads the file if you ask, or if CLAUDE.md says to."
+  },
+  {
+   "ch": 4,
+   "kick": "4 · PLAN, THEN CLEAR",
+   "title": "Plan first, save the plan, then clear",
+   "body": "<div class=\"grid c4\"><div class=\"card \"><div class=\"num\">1</div><h3>Explore</h3><p>Press Shift+Tab to enter plan mode. Claude reads the code and asks questions. It writes no code yet.</p></div><div class=\"card \"><div class=\"num\">2</div><h3>Generate</h3><p>Turn the answers into one clear plan.</p></div><div class=\"card \"><div class=\"num\">3</div><h3>Save</h3><p>Save it as .claude/tasks/plan.md. Then /clear.</p></div><div class=\"card \"><div class=\"num\">4</div><h3>Execute</h3><p>In a fresh chat: read plan.md and carry it out. Check the result against the plan.</p></div></div>",
+   "say": "Planning uses the same idea. Step one, explore. Press shift and tab to enter plan mode. Claude reads the code and asks you questions, but writes no code yet. Step two, generate. Turn the answers into one clear plan. Step three, save it as plan dot m d in your tasks folder, then clear the chat. Step four, execute. In a fresh chat, ask Claude to read the plan and carry it out, then check the result against the plan."
+  },
+  {
+   "ch": 5,
+   "kick": "5 · HOOKS",
+   "title": "Hooks: automatic notes, no reminding",
+   "body": "<div class=\"split\"><div class=\"term \"><div class=\"tbar\"><i></i><i></i><i></i><span>settings.json</span></div><pre>{\n  \"hooks\": {\n    \"PostToolUse\": [{\n      \"matcher\": \"Edit|Write\",\n      \"hooks\": [{\n        \"type\": \"command\",\n        \"command\": \".claude/log_edit.sh\"\n      }]\n    }]\n  }\n}</pre></div><div class=\"stack\"><div class=\"card \"><h3>Pick an event</h3><p>PreToolUse, PostToolUse, SessionStart, Stop, and more.</p></div><div class=\"card \"><h3>Pick a matcher</h3><p>Here: only when Claude edits or writes a file.</p></div><div class=\"card \"><h3>Re-add key facts</h3><p>A SessionStart hook with the compact matcher can put your current task back after a compact.</p></div></div></div>",
+   "say": "A hook is a small command that runs by itself. In your settings file, you pick an event, like PostToolUse, which runs after a tool finishes. Here, every time Claude edits or writes a file, a script adds a line to a log. Another useful event is SessionStart. With the compact matcher, it can put your current task back in front of Claude right after the chat is compacted."
+  },
+  {
+   "ch": 6,
+   "kick": "6 · COMMANDS AND HELPERS",
+   "title": "One keystroke to start a session",
+   "body": "<div class=\"split\"><div class=\"stack\"><div class=\"term \"><div class=\"tbar\"><i></i><i></i><i></i><span>.claude/commands/primer.md</span></div><pre>Run tree to show the folders.\nRead CLAUDE.md and changelog.md.\nSkim the newest log files.\nThen tell me where we are.</pre></div><div class=\"card \"><h3>/primer</h3><p>A custom slash command is a saved prompt. One command wakes Claude up with the full picture.</p><div class=\"tag\">custom command</div></div></div><div class=\"stack\"><div class=\"card \"><h3>Helper agents</h3><p>Send big searches to a sub-agent on a small, fast model like Haiku. Your main chat stays clean.</p></div><div class=\"card \"><h3>Say why</h3><p>Tell the helper why you want the answer. It filters the noise better.</p></div></div></div>",
+   "say": "A custom command is a saved prompt. Here, a file called primer dot m d tells Claude to show the folders, read CLAUDE.md and the changelog, and skim the newest logs. Now one command, slash primer, wakes Claude up with the full picture. For big searches, hand the job to a sub-agent on a small, fast model like Haiku, so your main chat stays clean. Always tell the helper why you want the answer. It filters the noise better."
+  },
+  {
+   "ch": null,
+   "kind": "recap",
+   "title": "Recap",
+   "body": "<div class=\"recap\"><div class=\"rrow\"><div class=\"num\">1</div><div class=\"rt\">Files beat chat</div><code>files</code><div class=\"rd\">memory that survives /clear</div></div><div class=\"rrow\"><div class=\"num\">2</div><div class=\"rt\">CLAUDE.md</div><code>< 200 lines</code><div class=\"rd\">rules only, delete the rest</div></div><div class=\"rrow\"><div class=\"num\">3</div><div class=\"rt\">changelog.md</div><code>write, /clear, read</code><div class=\"rd\">what is done and what is open</div></div><div class=\"rrow\"><div class=\"num\">4</div><div class=\"rt\">Plans</div><code>plan.md</code><div class=\"rd\">plan first, then run in a fresh chat</div></div><div class=\"rrow\"><div class=\"num\">5</div><div class=\"rt\">Hooks</div><code>PostToolUse</code><div class=\"rd\">automatic logs, no reminding</div></div></div>",
+   "say": "Let's recap. Files beat chat, because they survive slash clear. Keep CLAUDE.md under 200 lines, with rules only. Use a changelog to write, clear, and read. Plan first, save the plan, then run it in a fresh chat. And use hooks and custom commands so the routine happens on its own."
+  }
+ ]
+}

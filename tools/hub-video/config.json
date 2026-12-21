@@ -1,0 +1,68 @@
+{
+  "voice": "en-US-AndrewNeural",
+  "rate": "-4%",
+  "browser_candidates": [
+    "C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe",
+    "C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe",
+    "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+    "C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe"
+  ],
+  "scan": {
+    "root": "G:\\Shared drives\\Claude Team Folders",
+    "max_depth": 4,
+    "teaching_folders": {
+      "Avner": [
+        "AI Training",
+        "Landing Page Training",
+        "New Planner Tools December 2026"
+      ],
+      "Andre": [
+        "Webp converter",
+        "Practice image finder"
+      ],
+      "Ashlee": [],
+      "Bar": [],
+      "Dr Dre": [
+        "Mock Up content workflow",
+        "Website templates maker"
+      ],
+      "J-Rhen": [
+        "Doctor Bio Workflow"
+      ],
+      "Hamza": [],
+      "Divine": []
+    },
+    "include_setup_docs": true,
+    "setup_doc_pattern": "START HERE",
+    "teaching_ext": [
+      ".pptx",
+      ".pdf",
+      ".md",
+      ".docx",
+      ".gdoc",
+      ".mp4",
+      ".mov",
+      ".m4a"
+    ],
+    "skip_dirs": [
+      "node_modules",
+      ".git",
+      "__MACOSX",
+      "omni-planner",
+      "omni-planner-v10",
+      "Claude Usage Tracker",
+      "output",
+      ".handoffs",
+      "docs"
+    ],
+    "skip_dir_contains": [
+      ".stale-",
+      "stale-"
+    ],
+    "skip_name_pattern": "confidential|password|credential|secret|invoice|contract|payroll|salary|billing|patient|\\bphi\\b|hipaa|\\bssn\\b|social security|login",
+    "hub_team_for_folder": {
+      "Avner": "avner"
+    },
+    "default_hub_team": "ai"
+  }
+}
