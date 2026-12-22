@@ -172,6 +172,20 @@ nav a em + .lk{margin-left:6px}
 .tbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:4px}
 .tbar .btn{min-height:40px;font-size:14px}
 iframe.player{border:0}
+/* team video quizzes */
+.vq{display:grid;gap:16px;max-width:760px;margin-top:20px}
+.vq .note{margin:0;color:var(--mute)}
+.vq fieldset{margin:0;border:1px solid var(--line);border-radius:16px;background:var(--card);padding:18px;display:grid;gap:8px}
+.vq legend{float:left;width:100%;padding:0;font-size:18px;font-weight:700;line-height:1.3}
+.vq label{display:flex;align-items:center;gap:12px;min-height:46px;padding:8px 14px;border:1.5px solid var(--line);border-radius:11px;cursor:pointer}
+.vq label:hover,.vq label:has(:checked){border-color:var(--teal);background:var(--soft)}
+.vq input{width:20px;height:20px;flex:none;accent-color:var(--teal)}
+.vq label.right{border-color:var(--teal);background:var(--soft);font-weight:700}
+.vq label.wrong{border-color:var(--coral);background:none}
+.vq .why{margin:4px 0 0;color:var(--mute)}.vq .why b{color:var(--ink)}
+.vqres:empty{display:none}
+.vqres{background:var(--deep);color:#fff;border-radius:14px;padding:16px 20px;font-size:18px}
+.vq [hidden]{display:none}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -552,6 +566,81 @@ const TEAMS = [
     ]}
    ]}
 ];
+/* ---------- team video quizzes ----------
+   One quiz per team video. The name on the left is the video's file name (without .mp4).
+   q = question, a = answers, c = which answer is right (0 = first, 1 = second, 2 = third).
+   why = short note shown after the person checks their answers. */
+const VQUIZ = {
+  'web-figma-mockups-review': [
+    {q:'What should you do before you write any code?', a:['Pick the fonts','Check the Figma file','Export the icons'], c:1, why:'The golden rule: check the blueprint first.'},
+    {q:'What is the first step of the blueprint check?', a:['Make sure no pages are missing','Test the page on a phone','Set up your folders'], c:0, why:'Step one is taking inventory of every page.'},
+    {q:'You see that the 404 page is missing. What do you do?', a:['Build it by guessing','Wait until the site is done','Ask the design team for it'], c:2, why:'A missing page takes seconds to fix now, but it can stall the project later.'},
+    {q:'What does a stress test check?', a:['If the design works for real users','How fast the site loads','If the code has errors'], c:0, why:'You look for problems like unclear buttons, long titles and small screens.'},
+    {q:'Do you need to know code to review a mockup?', a:['Yes, a lot','Only for phone screens','No, just look closely'], c:2, why:'You only need sharp eyes and common sense.'}
+  ],
+  'reviewing-figma-mockups': [
+    {q:'When should you review the Figma mockup?', a:['After the site is live','Before building starts','Halfway through the build'], c:1, why:'Review it first, so problems are fixed before the build.'},
+    {q:'Which of these is a template that is easy to forget?', a:['The 404 page','The home page','The location page'], c:0, why:'The 404, blog, article, parent page and privacy policy templates are easy to miss.'},
+    {q:'How many images should each doctor have on a doctor page?', a:['Three','Two','One'], c:2, why:'Use one image per doctor, not several.'},
+    {q:'What should be listed on a doctor\'s bio page?', a:['Their specialties','Their favorite colors','The office rent'], c:0, why:'The doctor\'s specialties belong on their bio page.'},
+    {q:'The mockup passes review. What do you do first?', a:['Publish the site','Set up the project folder','Write the blog posts'], c:1, why:'Set up the folder, then the images, the image CSV and the queues.'}
+  ],
+  'running-the-workflow-get-ready-to-build': [
+    {q:'What does /get-ready do?', a:['Builds the home page','Uploads your images','Checks that your computer is ready'], c:2, why:'It checks Figma, Claude, Python and Node, and helps you install what is missing.'},
+    {q:'What must you turn on in Figma so Claude can read the design?', a:['Dev Mode','Dark mode','Full screen'], c:0, why:'Without Dev Mode, Claude can\'t read the design.'},
+    {q:'The header shows on every page. Where should it be listed?', a:['In the image CSV','In the global queue','In the build log'], c:1, why:'Anything repeated across pages must be a partial in the global queue.'},
+    {q:'What should you do after the queues are made?', a:['Review both of them','Delete the empty one','Skip to the build'], c:0, why:'The automation is right most of the time, but every site is a little different.'},
+    {q:'What gets built first?', a:['The blog','The contact page','The globals, like the header and footer'], c:2, why:'Every page uses the globals, so they come first.'}
+  ],
+  'reviewing-globals-header-footer': [
+    {q:'What does /review open?', a:['A dashboard to compare pages with Figma','The WordPress login page','A list of new clients'], c:0, why:'You can compare each page side by side with the design.'},
+    {q:'What size should the favicon be?', a:['100 by 100 pixels','960 by 810 pixels','512 by 512 pixels'], c:2, why:'The standard size is 512 by 512 pixels.'},
+    {q:'What should you do after every save?', a:['Restart the computer','Clear the cache','Make a new header'], c:1, why:'Purge the Breeze cache, then check in an incognito window.'},
+    {q:'A section shows on more than one page. What should it be?', a:['A partial or shortcode','Inline code on each page','A picture'], c:0, why:'Then you fix it once and it updates everywhere.'},
+    {q:'Which part of Meta Box should you NOT change?', a:['The views','The custom fields','The dummy doctor data'], c:1, why:'Field IDs sync across all sites, so one change can break pages everywhere.'}
+  ],
+  'claude-code-masterclass': [
+    {q:'When does Claude read the CLAUDE.md file?', a:['Only when you ask','Once a week','At the start of every session'], c:2, why:'It gives Claude your standing rules each time.'},
+    {q:'How long should CLAUDE.md be?', a:['Under 200 lines','About 1,000 lines','As long as you can make it'], c:0, why:'Claude follows long files less closely.'},
+    {q:'What is a hook?', a:['A saved chat','A command that runs by itself at a set moment','A type of password'], c:1, why:'For example, a hook can tidy the code after every edit.'},
+    {q:'What do MCP servers do?', a:['Connect Claude to outside tools','Make your screen brighter','Delete old files'], c:0, why:'For example, a GitHub server lets Claude read issues. Only add servers you trust.'},
+    {q:'What are the three steps of PRP, in order?', a:['Execute, define, generate','Generate, execute, define','Define, generate, execute'], c:2, why:'Say what you want, make the plan, then build it.'}
+  ],
+  'claude-code-agentic-loops': [
+    {q:'What are the three parts of a loop?', a:['A trigger, the work and a stop condition','A title, a photo and a link','A name, a date and a price'], c:0, why:'Something starts it, Claude works, and something ends it.'},
+    {q:'You know exactly what "done" looks like. Which one should you use?', a:['/clear','/goal','/usage'], c:1, why:'Claude keeps going until a checker says your goal is met.'},
+    {q:'What does /loop do?', a:['Ends the chat','Merges your files','Repeats a prompt on a timer'], c:2, why:'It keeps repeating while your session is open.'},
+    {q:'Your computer will be off. Which one can still run the work?', a:['/loop','/schedule','/goal'], c:1, why:'/schedule runs in the cloud, even with your laptop closed.'},
+    {q:'Where can you see how much you have used?', a:['/usage','/goal clear','/schedule'], c:0, why:'Every extra turn uses tokens, so check your usage.'}
+  ],
+  'persistent-memory': [
+    {q:'What happens to Claude\'s chat memory when a session ends?', a:['It is emailed to you','It is gone','It is saved forever'], c:1, why:'Whatever matters has to be written in a file.'},
+    {q:'What goes in the changelog?', a:['Your passwords','Only pictures','What was built, what was decided and open bugs'], c:2, why:'Claude can read it later and pick up where you stopped.'},
+    {q:'What is the right order for the changelog routine?', a:['Write, clear, read','Clear, write, read','Read, clear, write'], c:0, why:'Save your notes before you clear the chat.'},
+    {q:'What does Claude do in plan mode?', a:['Deletes old code','Reads and asks questions, but writes no code','Builds everything right away'], c:1, why:'You explore first, then make a clear plan.'},
+    {q:'What is a custom command?', a:['A saved prompt you can use again','A new keyboard','A paid add-on'], c:0, why:'For example, /primer gets Claude up to speed in one step.'}
+  ],
+  'prp-workflow': [
+    {q:'What does PRP stand for?', a:['Project Review Page','Product Requirement Prompt','Personal Reading Plan'], c:1, why:'It is a simple way to build a whole feature in one clean run.'},
+    {q:'What do you write in the first step?', a:['A file that says what you want','The finished code','A thank-you email'], c:0, why:'The initial.md file has the feature, examples, links, limits and what not to do.'},
+    {q:'What should you do before you run the PRP?', a:['Delete it','Make it longer','Read it yourself'], c:2, why:'A person should be able to build the feature from it alone.'},
+    {q:'Why do you clear the chat before you execute?', a:['So old talk does not get in the way','To save your password','To make the text bigger'], c:0, why:'A fresh chat keeps Claude focused on the plan.'},
+    {q:'Are the generate and execute PRP commands built into Claude Code?', a:['Yes, always','Only on phones','No, they come from a template'], c:2, why:'Copy the template\'s command files into your commands folder first.'}
+  ],
+  'safe-permissions': [
+    {q:'What does the allow list do?', a:['Lets Claude run safe commands without asking','Blocks every command','Shares your files with the team'], c:0, why:'Put safe commands there, like grep and ls.'},
+    {q:'Which command should NEVER go on the allow list?', a:['ls','grep','rm (delete)'], c:2, why:'You always want the final say before a file is deleted.'},
+    {q:'The allow list and the deny list disagree. Which one wins?', a:['Allow','Deny','The newest one'], c:1, why:'Deny rules always block.'},
+    {q:'Where is it okay to use YOLO mode?', a:['Only inside an isolated dev container','On your own computer','On a live client site'], c:0, why:'It runs everything without asking, so keep it away from real files.'},
+    {q:'What do git worktrees do?', a:['Speed up your internet','Give each branch its own folder','Back up your photos'], c:1, why:'Agents can work side by side without overwriting each other.'}
+  ]
+};
+const vidId = v => String(v.file || '').split('/').pop().replace(/\.\w+$/, '');
+const vquizFor = v => VQUIZ[vidId(v)];
+function findVideo(id) {
+  for (const tm of TEAMS) for (const g of tm.groups) for (const v of g.videos) if (vidId(v) === id && VQUIZ[id]) return {tm, v};
+}
+
 const teamCount = t => t.groups.reduce((n, g) => n + g.videos.length, 0);
 
 /* passcode check (SHA-256, so passcodes aren't written in the page) */
@@ -708,16 +797,53 @@ function team(id, q) {
   const t = q.toLowerCase();
   const groups = tm.groups.map(g => ({...g, videos: g.videos.filter(v => !q || (g.group + ' ' + v.title).toLowerCase().includes(t))})).filter(g => g.videos.length);
   const card = (v, i) => {
-    const did = driveId(v.url);
+    const did = driveId(v.url), vq = vquizFor(v), s = st('v:' + vidId(v));
     const media = v.file ? `<video class="player" controls preload="metadata" playsinline src="${esc(v.file)}#t=1"></video>`
       : did ? `<iframe class="player" src="https://drive.google.com/file/d/${esc(did)}/preview" allow="autoplay; fullscreen" allowfullscreen loading="lazy" title="${esc(v.title)}"></iframe>`
       : `<a class="thumb" href="${esc(v.url)}" target="_blank" rel="noopener">${PLAY}</a>`;
-    return `<div class="card">${media}<div class="meta"><span class="tag">Part ${i + 1}</span><span class="tag">${esc(v.date)}</span>${v.length?`<span class="tag">${esc(v.length)}</span>`:''}</div><h3>${esc(v.title)}</h3>${v.url?`<p class="vnote"><a href="${esc(v.url)}" target="_blank" rel="noopener">${v.file?'Open full quality in Google Drive':'Open in Google Drive'}</a></p>`:''}</div>`;
+    return `<div class="card">${media}<div class="meta"><span class="tag">Part ${i + 1}</span><span class="tag">${esc(v.date)}</span>${v.length?`<span class="tag">${esc(v.length)}</span>`:''}${vq&&s.quiz?`<span class="tag done">Quiz done · best ${s.best}/${vq.length}</span>`:''}</div><h3>${esc(v.title)}</h3>${v.url?`<p class="vnote"><a href="${esc(v.url)}" target="_blank" rel="noopener">${v.file?'Open full quality in Google Drive':'Open in Google Drive'}</a></p>`:''}${vq?`<div class="foot"><a class="btn${s.quiz?' ghost':' hot'}" href="#vquiz-${esc(vidId(v))}">${s.quiz?'Take the quiz again':'Take the quiz'}</a></div>`:''}</div>`;
   };
   return `<a class="back" href="#videos">← All teams</a>
   <div class="tbar"><h2 class="sec" style="margin:4px 0 0">${esc(tm.name)} videos</h2><button class="btn ghost" type="button" data-signout="${esc(tm.id)}">Sign out of ${esc(tm.name)}</button></div>
   <p class="lead">${esc(tm.about)} Press play to watch right here.</p>
   ${groups.length ? groups.map(g => `<div class="week"><h3>${esc(g.group)}</h3><p>${g.videos.length} video${g.videos.length===1?'':'s'}${g.folder?` · <a href="${esc(g.folder)}" target="_blank" rel="noopener">Open the whole folder in Google Drive</a>`:''}</p><div class="cards">${g.videos.map(card).join('')}</div></div>`).join('') : '<div class="empty">No videos match. Try another word.</div>'}`;
+}
+
+function vquiz(id) {
+  const f = findVideo(id);
+  if (!f) return '<div class="empty">That quiz was not found. <a href="#videos">See all teams</a></div>';
+  if (!canSee(f.tm)) return team(f.tm.id, '');
+  const qs = VQUIZ[id];
+  return `<a class="back" href="#team-${esc(f.tm.id)}">← ${esc(f.tm.name)} videos</a>
+  <div class="lhead"><h1>Quick quiz</h1><p>${esc(f.v.title)}</p></div>
+  <form class="vq" data-vquiz="${esc(id)}">
+    <p class="note">${qs.length} easy questions. Pick one answer for each, then check your answers. You can try again as many times as you like.</p>
+    ${qs.map((x, i) => `<fieldset><legend>${i + 1}. ${esc(x.q)}</legend>${x.a.map((o, j) => `<label><input type="radio" name="q${i}" value="${j}" required><span>${esc(o)}</span></label>`).join('')}<p class="why" hidden></p></fieldset>`).join('')}
+    <div class="vqres" role="status" tabindex="-1"></div>
+    <div class="btns"><button class="btn hot" type="submit">Check my answers</button><button class="btn" type="reset" hidden>Try again</button><a class="btn ghost" href="#team-${esc(f.tm.id)}">Back to videos</a></div>
+  </form>`;
+}
+function gradeVquiz(f) {
+  const id = f.dataset.vquiz, qs = VQUIZ[id];
+  let n = 0;
+  f.querySelectorAll('fieldset').forEach((fs, i) => {
+    const x = qs[i], ok = +f.elements['q' + i].value === x.c, why = fs.querySelector('.why');
+    if (ok) n++;
+    fs.querySelectorAll('label').forEach((l, j) => {
+      l.classList.toggle('right', j === x.c);
+      l.classList.toggle('wrong', !ok && l.firstChild.checked);
+      l.firstChild.disabled = true;
+    });
+    why.hidden = false;
+    why.innerHTML = `<b>${ok ? 'Correct!' : 'Not quite. The answer is: ' + esc(x.a[x.c]) + '.'}</b> ${esc(x.why)}`;
+  });
+  const key = 'v:' + id;
+  prog[key] = {...st(key), quiz:true, best:Math.max(n, st(key).best || 0)};
+  save();
+  const r = f.querySelector('.vqres');
+  r.innerHTML = `<b>You got ${n} out of ${qs.length}.</b> ${n === qs.length ? 'Great job!' : 'Read the notes above, then try again if you like.'}`;
+  f.querySelector('[type=submit]').hidden = true; f.querySelector('[type=reset]').hidden = false;
+  r.focus();
 }
 
 function passcodeTool() {
@@ -831,12 +957,14 @@ function fallbackCopy(s) {
 function render() {
   const route = (location.hash || '#home').slice(1) || 'home';
   const q = $('#q').value.trim();
-  side(route);
+  const vqId = route.startsWith('vquiz-') ? route.slice(6) : '', vqVid = vqId && findVideo(vqId);
+  side(vqVid ? 'team-' + vqVid.tm.id : route);
   let html;
   if (route.startsWith('lesson-')) html = lesson(route.slice(7));
   else if (route === 'quizzes') html = quizzes(q);
   else if (route === 'videos') html = teamsPage();
   else if (route.startsWith('team-')) html = team(route.slice(5), q);
+  else if (vqId) html = vquiz(vqId);
   else if (route === 'passcode') html = passcodeTool();
   else if (route === 'prompts') html = prompts(q);
   else if (route === 'lessons' || q) html = lessons(q);
@@ -846,7 +974,7 @@ function render() {
 }
 
 window.addEventListener('hashchange', () => { render(); window.scrollTo(0, 0); });
-$('#q').addEventListener('input', () => { const r = location.hash.slice(1); if (r.startsWith('lesson-')) location.hash = 'lessons'; else render(); });
+$('#q').addEventListener('input', () => { const r = location.hash.slice(1); if (r.startsWith('lesson-')) location.hash = 'lessons'; else if (r.startsWith('vquiz-')) { const f = findVideo(r.slice(6)); location.hash = f ? 'team-' + f.tm.id : 'videos'; } else render(); });
 $('#view').addEventListener('change', e => {
   const t = e.target, id = t.dataset.watch || t.dataset.quiz;
   if (!id) return;
@@ -873,14 +1001,17 @@ $('#view').addEventListener('ended', e => {
   if (v.tagName === 'VIDEO' && v.dataset.id && !st(v.dataset.id).watched) { prog[v.dataset.id] = {...st(v.dataset.id), watched:true}; save(); render(); }
 }, true);
 $('#view').addEventListener('submit', e => {
-  const f = e.target, code = f.elements.code.value.trim();
+  const f = e.target;
   e.preventDefault();
+  if (f.dataset.vquiz) { gradeVquiz(f); return; }
+  const code = f.elements.code.value.trim();
   if ('hash' in f.dataset) { f.querySelector('.err').textContent = code ? sha256(code) : ''; return; }
   const tm = TEAMS.find(x => x.id === f.dataset.login);
   if (!tm) return;
   if (code && sha256(code) === tm.pass) { access[tm.id] = tm.pass; saveAccess(); render(); }
   else { f.querySelector('.err').textContent = 'That passcode is not right. Try again or ask your lead.'; f.elements.code.select(); }
 });
+$('#view').addEventListener('reset', e => { if (e.target.dataset.vquiz) { render(); window.scrollTo(0, 0); } });
 $('#menu').addEventListener('click',() => document.body.classList.add('open'));
 $('#scrim').addEventListener('click', () => document.body.classList.remove('open'));
 render();
