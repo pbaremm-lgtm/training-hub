@@ -64,5 +64,58 @@
       "Avner": "avner"
     },
     "default_hub_team": "ai"
+  },
+  "github": {
+    "_note": "Team GitHub repos to scan for workflow docs. Only repos with owner_ok true are read. Add an org to 'orgs' to list its repos automatically (they show as ASK OWNER until you add them here with owner_ok true).",
+    "orgs": [],
+    "repos": {
+      "pbaremm-lgtm/ai-crew": {
+        "team": "ai",
+        "owner_ok": true,
+        "owner": "pbaremm-lgtm"
+      }
+    },
+    "doc_patterns": [
+      "README.md",
+      "*/README.md",
+      "**/SKILL.md",
+      "agents/*.md",
+      ".claude/agents/*.md",
+      "commands/*.md",
+      ".claude/commands/*.md",
+      "**/PLAN.md",
+      "docs/*.md",
+      "docs/*.html"
+    ],
+    "skip_dir_names": [
+      "old",
+      "old-agents",
+      "archive",
+      "node_modules",
+      ".git",
+      "test",
+      "tests",
+      "fixtures",
+      "output",
+      "clients"
+    ],
+    "skip_name_pattern": "confidential|password|credential|secret|invoice|contract|payroll|salary|billing|patient|\\bphi\\b|hipaa|\\bssn\\b|\\.env|login",
+    "secret_patterns": [
+      "sk-[A-Za-z0-9_-]{20,}",
+      "sk-ant-[A-Za-z0-9_-]{10,}",
+      "gh[pousr]_[A-Za-z0-9]{30,}",
+      "github_pat_[A-Za-z0-9_]{20,}",
+      "AKIA[0-9A-Z]{16}",
+      "AIza[0-9A-Za-z_-]{30,}",
+      "xox[baprs]-[A-Za-z0-9-]{10,}",
+      "-----BEGIN [A-Z ]*PRIVATE KEY-----",
+      "(?i)(api[_-]?key|secret|password|token)\\s*[:=]\\s*['\"][^'\"\\s]{8,}['\"]",
+      "[?&](token|key|sig)=[A-Za-z0-9%._-]{16,}"
+    ]
+  },
+  "ideas_page": {
+    "_note": "Private claude.ai page where the team picks which ideas become videos. Ideas live in its database collection 'ideas'.",
+    "slug": "06f2d219-ecae-42a5-b358-a658e78c580e",
+    "url": "https://claude.ai/artifact/1rmRUKmZmfR26QjHsQsLDj"
   }
 }

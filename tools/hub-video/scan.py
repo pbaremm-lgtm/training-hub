@@ -6,16 +6,27 @@
   python scan.py --all --team Avner   whole team folder (more noise, still skips sensitive names)
   python scan.py --mark "Avner/AI Training/x.pptx" --status skipped --reason "duplicate"
   python scan.py --mark "Avner/AI Training/x.pptx" --status on-hub --video my-video-id
+  python scan.py --github             GitHub repos only (from config.json "github")
+  python scan.py --no-github          Drive folders only
+  python scan.py --github --repo pbaremm-lgtm/ai-crew   one repo
+  python scan.py --mark "github:pbaremm-lgtm/ai-crew/README.md" --status on-hub --video ai-crew
+
+GitHub scanning uses the gh command (must be logged in). It only reads repos
+that have owner_ok true in config.json, only looks at workflow docs (README,
+SKILL.md, agents, commands, docs), and marks a file SKIPPED if it looks like it
+holds a key, token or password.
 
 Reads only. It never opens client folders unless you pass --all, and it skips
 files whose names look sensitive (see skip_name_pattern in config.json).
 """
-import argparse, csv, json, os, re, sys, time, zipfile
+import argparse, csv, fnmatch, json, os, re, subprocess, sys, time, urllib.parse, zipfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
-CFG = json.loads((HERE / "config.json").read_text(encoding="utf-8"))["scan"]
+_ALL = json.loads((HERE / "config.json").read_text(encoding="utf-8"))
+CFG = _ALL["scan"]
+GH = _ALL.get("github", {})
 LEDGER = HERE / "ledger.json"
 OUT = HERE / ".local"
 STOP = set("the a an and of to for in on with how is are your you our from this that part lesson video training".split())
@@ -88,7 +99,8 @@ def preview(path, ext, size):
 def scan(teams, whole):
     root = Path(CFG["root"])
     if not root.exists():
-        raise SystemExit(f"Scan root not found: {root}\nOpen Google Drive for desktop, or change scan.root in config.json")
+        print(f"(Drive scan skipped: {root} not found. Open Google Drive for desktop, or change scan.root in config.json)", file=sys.stderr)
+        return []
     ledger = load_ledger()
     hub = [(t, f, tokens(t) | tokens(Path(f).stem)) for t, f in hub_items()]
     skip_re = re.compile(CFG["skip_name_pattern"], re.I)
@@ -143,8 +155,105 @@ def scan(teams, whole):
             out.append(dict(rel=rel, status="MAYBE ON HUB", note=f"looks like: {best[1]}", kind=kind, size=st.st_size, mtime=st.st_mtime))
         else:
             out.append(dict(rel=rel, status="NEW", note=note, kind=kind, size=st.st_size, mtime=st.st_mtime))
-    order = {"NEW": 0, "MAYBE ON HUB": 1, "ON HUB": 2, "SKIPPED": 3}
-    out.sort(key=lambda r: (order[r["status"]], r["rel"].lower()))
+    return out
+
+def sort_rows(rows):
+    order = {"NEW": 0, "MAYBE ON HUB": 1, "ASK OWNER": 2, "ON HUB": 3, "SKIPPED": 4}
+    rows.sort(key=lambda r: (order[r["status"]], r["rel"].lower()))
+    return rows
+
+# ---------- GitHub ----------
+def gh(args, raw=False):
+    cmd = ["gh", "api"] + (["-H", "Accept: application/vnd.github.raw"] if raw else []) + args
+    r = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="ignore")
+    if r.returncode != 0:
+        raise RuntimeError((r.stderr or r.stdout).strip()[:200])
+    return r.stdout if raw else json.loads(r.stdout)
+
+def gh_doc_match(path):
+    parts = path.split("/")
+    skip = {d.lower() for d in GH.get("skip_dir_names", [])}
+    if any(p.lower() in skip for p in parts[:-1]):
+        return False
+    for pat in GH.get("doc_patterns", []):
+        if pat.startswith("**/"):
+            if fnmatch.fnmatch(parts[-1], pat[3:]):
+                return True
+        elif fnmatch.fnmatch(path, pat) and path.count("/") == pat.count("/"):
+            return True
+    return False
+
+def gh_preview(path, text):
+    if path.lower().endswith(".html"):
+        text = re.sub(r"(?s)<(script|style)[^>]*>.*?</\1>", " ", text)
+        title = re.search(r"(?is)<title>(.*?)</title>", text)
+        words = re.sub(r"<[^>]+>", " ", text).split()
+        return "html", f"{len(words)} words. {title.group(1).strip()[:120] if title else ''}"
+    body = re.sub(r"(?s)^---\n.*?\n---\n", "", text)
+    desc = re.search(r"(?m)^description:\s*(.+)$", text)
+    lines = [l.strip("# ").strip() for l in body.splitlines() if l.strip()]
+    first = desc.group(1).strip('"') if desc else " / ".join(lines[:2])
+    return "text", f"{len(text.split())} words. {first[:140]}"
+
+def scan_github(only_repos, hub):
+    ledger = load_ledger()
+    skip_re = re.compile(GH.get("skip_name_pattern", "$^"), re.I)
+    secret_res = [re.compile(x) for x in GH.get("secret_patterns", [])]
+    repos = dict(GH.get("repos", {}))
+    for org in GH.get("orgs", []):
+        try:
+            for r in gh([f"orgs/{org}/repos?per_page=100"]):
+                repos.setdefault(r["full_name"], {"team": CFG.get("default_hub_team", "ai"), "owner_ok": False})
+        except RuntimeError as ex:
+            print(f"(cannot list org {org}: {ex})", file=sys.stderr)
+    out = []
+    for full, info in repos.items():
+        if only_repos and full not in only_repos:
+            continue
+        if not info.get("owner_ok"):
+            out.append(dict(rel=f"github:{full}", status="ASK OWNER", note="set owner_ok true in config.json once the owner says yes", kind="repo", size=0, mtime=0))
+            continue
+        try:
+            meta = gh([f"repos/{full}"])
+            branch = meta["default_branch"]
+            tree = gh([f"repos/{full}/git/trees/{branch}?recursive=1"])["tree"]
+        except RuntimeError as ex:
+            out.append(dict(rel=f"github:{full}", status="SKIPPED", note=f"cannot read repo: {ex}", kind="repo", size=0, mtime=0))
+            continue
+        vis = "private repo" if meta.get("private") else "public repo"
+        pushed = time.mktime(time.strptime(meta["pushed_at"], "%Y-%m-%dT%H:%M:%SZ"))
+        for item in tree:
+            if item["type"] != "blob" or not gh_doc_match(item["path"]):
+                continue
+            path, size = item["path"], item.get("size", 0)
+            rel = f"github:{full}/{path}"
+            base = dict(rel=rel, kind="", size=size, mtime=pushed)
+            if skip_re.search(path):
+                out.append({**base, "status": "SKIPPED", "note": "sensitive-looking name"}); continue
+            led = ledger.get(rel)
+            if led:
+                st = "ON HUB" if led["status"] == "on-hub" else "SKIPPED"
+                out.append({**base, "status": st, "note": led.get("video") or led.get("reason", "")}); continue
+            try:
+                text = gh([f"repos/{full}/contents/{urllib.parse.quote(path)}?ref={branch}"], raw=True)
+            except RuntimeError as ex:
+                out.append({**base, "status": "SKIPPED", "note": f"cannot read file: {ex}"}); continue
+            hits = [rx.pattern[:20] for rx in secret_res if rx.search(text)]
+            if hits:
+                out.append({**base, "status": "SKIPPED", "note": "may hold a key or token, check by hand before using"}); continue
+            kind, note = gh_preview(path, text)
+            note = f"{vis}. {note}"
+            tk = tokens(Path(path).stem) | tokens(full.split("/")[1])
+            best = (0, None)
+            for t, f, ht in hub:
+                if tk and ht:
+                    j = len(tk & ht) / len(tk | ht)
+                    if j > best[0]:
+                        best = (j, t)
+            if best[0] >= 0.5:
+                out.append({**base, "kind": kind, "status": "MAYBE ON HUB", "note": f"looks like: {best[1]}"})
+            else:
+                out.append({**base, "kind": kind, "status": "NEW", "note": note})
     return out
 
 def report(rows):
@@ -178,6 +287,11 @@ def mark(rel, status, reason, video):
     print(f"ledger: {rel} -> {status}")
 
 if __name__ == "__main__":
+    for _s in (sys.stdout, sys.stderr):
+        try:
+            _s.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
     ap = argparse.ArgumentParser()
     ap.add_argument("--team", action="append", help="team folder name, can repeat (default: all allow-listed teams)")
     ap.add_argument("--all", action="store_true", help="scan the whole team folder, not only the teaching folders")
@@ -185,10 +299,19 @@ if __name__ == "__main__":
     ap.add_argument("--status", choices=["on-hub", "skipped"])
     ap.add_argument("--reason", default="")
     ap.add_argument("--video", default="")
+    ap.add_argument("--github", action="store_true", help="scan GitHub repos only")
+    ap.add_argument("--no-github", action="store_true", help="scan Drive folders only")
+    ap.add_argument("--repo", action="append", help="one GitHub repo (owner/name), can repeat")
     a = ap.parse_args()
     if a.mark:
         if not a.status:
             raise SystemExit("--mark needs --status on-hub or skipped")
         mark(a.mark, a.status, a.reason, a.video)
     else:
-        report(scan(a.team or list(CFG["teaching_folders"].keys()), a.all))
+        rows = []
+        if not a.github:
+            rows += scan(a.team or list(CFG["teaching_folders"].keys()), a.all)
+        if not a.no_github and GH:
+            hub = [(t, f, tokens(t) | tokens(Path(f).stem)) for t, f in hub_items()]
+            rows += scan_github(a.repo, hub)
+        report(sort_rows(rows))

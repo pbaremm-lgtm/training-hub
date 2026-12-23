@@ -18,8 +18,12 @@ Tool folder: read `tool-path.txt` next to this file. If it is missing, use
 - Do not push to GitHub until the user says yes. Publishing is public.
 
 ## Steps
-1. **Scan.** Run `python scan.py` (add `--team Avner` for one team, `--all --team Avner` to look wider; wide scans also skip sensitive-looking names). Drive files load slowly, so allow a few minutes. Show the user a short table of NEW items only: file, type, size, one line on what it seems to cover. Mention how many were already on the hub.
-2. **Choose.** Ask the user which NEW items to make (multi-select). Recommend merging items on the same topic into one video. Aim for 3 to 6 minutes per video, one idea per video.
+1. **Scan.** Run `python scan.py` (Drive folders and GitHub repos together; `--github` for GitHub only, `--repo owner/name` for one repo, `--no-github` for Drive only) (add `--team Avner` for one team, `--all --team Avner` to look wider; wide scans also skip sensitive-looking names). Drive files load slowly, so allow a few minutes. Show the user a short table of NEW items only: file, type, size, one line on what it seems to cover. Mention how many were already on the hub.
+2. **Post ideas and read the picks.** The private Video ideas page (`ideas_page` in `config.json`) is where the team decides. With the claude-artifacts tools:
+   - `db_list` collection `ideas` first. Any idea with `status: "make"` is a pick: make those videos (step 3 on). Ideas with `status: "skip"` stay skipped.
+   - Group the NEW scan items into ideas (one idea per workflow or topic, usually one per repo) and add each one with `db_write` op `set` on `ideas/<id>`: `title`, `about` (what the video teaches, 1 to 2 plain sentences), `why` (why it is worth a video), `team` (hub tab id), `source` (for example "Private GitHub repo" or "Team Drive"), `length` ("4 min"), `files` (the scan paths), `status: "new"`, `note: ""`, `addedAt` (ms). Never overwrite an idea that already exists.
+   - Give the user the page link and say how many new ideas were added. If the user prefers to choose in chat, ask them (multi-select) and set `status` for them.
+   - When an idea becomes `make`, add it to `COMING_SOON` in `index.html` (`{title, team, about, when}`) with a public-safe title and line: no repo names, file names or client details.
 3. **Read the material.**
    - `.md` and text decks: read them.
    - Image-only decks (`image-deck`): open the file in the Drive viewer with Claude in Chrome and read the slides. Do not download unless the user says yes.
@@ -28,10 +32,17 @@ Tool folder: read `tool-path.txt` next to this file. If it is missing, use
 4. **Write the lesson file** `lessons/<id>.json`. Copy `lessons/_example.json`. Fields: `id`, `team` (hub tab id: ai, ai-plus, design, web, avner), `group` (section name on the tab), `hub_title`, `part` and `series` (optional), `short`, `title1`/`title2`, `chapters` (4 to 6 pill names), `sources` (required: where the facts came from), `slides`. First slide is `"kind":"title"`, last is a recap. Each slide has `ch`, `kick`, `title`, `body` (blocks) and `say` (the narration, 40 to 85 words). Block types: `cards`, `term`, `callout`, `table`, `recap`, `split`, `html`. Part numbers continue from the highest part already on that tab.
 5. **Check and build.** `python build.py lessons/<id>.json` runs the checks (sources, em dashes, old model names, sentence length), makes the voice, slides, captions and MP4, and writes `.work/<id>/contact-sheet.png`. Open the contact sheet and look at every slide for overflow, empty space or wrong facts. Fix the lesson file and rebuild.
 6. **Review with the user.** Show the contact sheet and the length. Ask: add to the hub?
-7. **Add to the hub.** `python build.py lessons/<id>.json --add-to-hub` (safe to repeat, it never adds twice). Then record it: `python scan.py --mark "<path under root>" --status on-hub --video <id>`. For items the user rejects: `--status skipped --reason "..."`.
+7. **Add to the hub.** `python build.py lessons/<id>.json --add-to-hub` (safe to repeat, it never adds twice). Remove the idea from `COMING_SOON` in `index.html`, and set the idea on the Video ideas page to `status: "made"`, `video: "<hub title>"` (`db_write` op `update` with `ifVersion`). Then record it: `python scan.py --mark "<path under root>" --status on-hub --video <id>`. For items the user rejects: `--status skipped --reason "..."`.
 8. **Publish only after a clear yes.** Commit `index.html`, the new MP4 under `videos/rec/<team>/`, `lessons/<id>.json` and `ledger.json`, then push. The live site updates in about a minute. Verify the video URL returns 200.
 
+## GitHub repos
+- Repos are listed in `config.json` under `github.repos`. Only repos with `"owner_ok": true` are read. Others show as ASK OWNER: ask the repo owner first, then set it to true.
+- The scan reads only workflow docs: README, SKILL.md, agents, commands, PLAN.md, docs. It skips scripts, old folders and any file that looks like it holds a key, token or password.
+- Most team repos are private, and the hub is public. Teach how to USE the workflow (what to type, what you get back, why it helps). Do not show code, prompts copied word for word, client names, settings files or anything from a SKIPPED file. Source lines look like `GitHub: owner/repo/path`.
+- Usually make one video per repo (the README and SKILL.md together), not one per file. Mark every file you used with `--mark "github:owner/repo/path" --status on-hub --video <id>`.
+
 ## If something fails
+- GitHub: run `gh auth status`. "cannot read repo" means this account has no access: ask the owner to add it as a collaborator.
 - No `G:` drive: open Google Drive for desktop, or change `scan.root` in `config.json`.
 - Scan finds nothing: add the folder to `teaching_folders` in `config.json`.
 - Captions or voice missing: run `setup.bat`.

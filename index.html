@@ -499,6 +499,15 @@ const RECORDINGS = [
    Web Team = WebTeam2026, Avner AI Training = AvnerAI2026.
    (Delete this line once you change them.)
    ========================================================= */
+/* =========================================================
+   COMING SOON: videos the team said yes to on the private
+   Video ideas page. Only the title, team and a short line go
+   here. Never repo names, file names or client details: this
+   site is public. Remove an entry once its video is on the hub.
+   ========================================================= */
+const COMING_SOON = [
+];
+
 const TEAMS = [
   {id:"ai", name:"AI Team",
    about:"Screen recordings for Dr. Bio checks, reviews, images, links, redirects, footers and Claude prompts.",
@@ -740,7 +749,8 @@ const ICON = {
   design:'<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.2 0 1.8-.8 1.8-1.7 0-1.3-1-1.6-1-2.6 0-.9.7-1.6 1.6-1.6H17a4 4 0 0 0 4-4C21 6.6 17 3 12 3z"/><path d="M7.5 11h.01M10 7.5h.01M14.5 7.5h.01"/></svg>',
   'ai-plus':'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/><path d="M8 9.5v5l4-2.5z"/></svg>',
   web:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 14l-2 2 2 2M15 14l2 2-2 2"/></svg>',
-  avner:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2-3 2M12 15h5"/></svg>'
+  avner:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2-3 2M12 15h5"/></svg>',
+  soon:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>'
 };
 const LOCK = '<svg class="lk" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 const PLAY = '<span class="play"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span>';
@@ -763,7 +773,7 @@ function tags(l) {
 
 /* ---------- sidebar ---------- */
 function side(route) {
-  const items = [['lessons','Lessons',LESSONS.length],['quizzes','Quizzes',LESSONS.filter(l=>l.quiz).length],['prompts','Prompts',PROMPTS.filter(p=>p.text).length]];
+  const items = [['lessons','Lessons',LESSONS.length],['quizzes','Quizzes',LESSONS.filter(l=>l.quiz).length],['prompts','Prompts',PROMPTS.filter(p=>p.text).length],['soon','Coming soon',COMING_SOON.length]];
   const cur = route.startsWith('lesson-') ? 'lessons' : route;
   const link = (k, n, c, ic, extra='') => `<a href="#${k}" class="${cur===k?'on':''}">${ic}${n}${c?`<em>${c}</em>`:''}${extra}</a>`;
   $('#nav').innerHTML = link('home','Home',0,ICON.home)
@@ -812,8 +822,20 @@ function home() {
   <ol class="steps" style="max-width:820px"><li>Open a lesson and read the short summary.</li><li>Watch the lesson video right on the page.</li><li>Take the quiz in Google Forms, then tick it off here.</li></ol>
   <h2 class="sec">Team videos</h2><p class="lead">Each team has its own videos. Open your team and type your team's passcode.</p>
   ${teamCards()}
+  ${COMING_SOON.length ? `<h2 class="sec">Coming soon</h2><p class="lead">Videos the team is making next.</p>${soonCards()}` : ''}
   <h2 class="sec">All lessons</h2><p class="lead">Missed a week? Catch up whenever you have a few minutes.</p>
   <div class="cards">${[...LESSONS].reverse().map(lessonCard).join('')}</div>`;
+}
+
+function soonCards() {
+  if (!COMING_SOON.length) return '<div class="empty">Nothing new is being made right now. Check back soon.</div>';
+  const tn = id => (TEAMS.find(t => t.id === id) || {}).name || 'Everyone';
+  return `<div class="cards">${COMING_SOON.map(c => `<div class="card"><div class="meta"><span class="tag new">Coming soon</span><span class="tag">${esc(tn(c.team))}</span></div>
+    <h3>${esc(c.title)}</h3><p>${esc(c.about)}</p>${c.when?`<div class="meta" style="color:var(--mute);font-weight:600">Expected ${esc(c.when)}</div>`:''}</div>`).join('')}</div>`;
+}
+
+function soon() {
+  return `<h2 class="sec" style="margin-top:0">Coming soon</h2><p class="lead">Training videos the team is making next, based on workflows our teammates built. When a video is ready, it moves to its team's tab.</p>${soonCards()}`;
 }
 
 function lessons(q) {
@@ -1032,6 +1054,7 @@ function render() {
   else if (vqId) html = vquiz(vqId);
   else if (route === 'passcode') html = passcodeTool();
   else if (route === 'prompts') html = prompts(q);
+  else if (route === 'soon') html = soon();
   else if (route === 'lessons' || q) html = lessons(q);
   else html = home();
   $('#view').innerHTML = html;
