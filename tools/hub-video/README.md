@@ -16,7 +16,7 @@ The full plan (why, who does what, privacy rules, next steps) is in [docs/VIDEO-
 
 | Step | Do this | You get |
 |---|---|---|
-| 1 | Double-click `scan.bat` (or `scan.bat Avner`) | A list of files marked NEW, MAYBE ON HUB, ASK OWNER, ON HUB or SKIPPED. Saved in `.local\candidates.md` |
+| 1 | Double-click `scan.bat` (or `scan.bat Avner`) | A list of files marked NEEDS UPDATE, NEW, MAYBE ON HUB, ASK OWNER, ON HUB or SKIPPED. Saved in `.local\candidates.md` |
 | 2 | Write a lesson file in `lessons\` (copy `_example.json`) | The script, slides and quiz for one video |
 | 3 | Run `build.bat lessons\my-lesson.json` | The MP4, plus `.work\my-lesson\contact-sheet.png` to check every slide |
 | 4 | Happy? Run `build.bat lessons\my-lesson.json --add-to-hub` | The video and its quiz are listed on the right hub tab |
@@ -28,6 +28,7 @@ The full plan (why, who does what, privacy rules, next steps) is in [docs/VIDEO-
 - No em dashes. No old model version names.
 - Long sentences and long slides get a warning.
 - Each quiz question needs a question, 2 or more answers, the right answer and a short "why". You get a warning if the right answer is always in the same place.
+- **Needs update:** when a file is marked on the hub, its version is saved (for GitHub, the file's fingerprint; for Drive, its changed date and size). If the file changes later, the scan lists it first as NEEDS UPDATE, with when it changed. Check whether the video now teaches the old way. Fix the video, or if the change does not matter, run `scan.py --mark "<file>" --status on-hub` to save the new version.
 - Files with sensitive names (confidential, patient, password, contract and so on) are skipped by the scan.
 - GitHub files that look like they hold a key, token or password are skipped.
 - The scan only looks in the teaching folders listed in `config.json` and the repos listed in `config.local.json`, not client folders.

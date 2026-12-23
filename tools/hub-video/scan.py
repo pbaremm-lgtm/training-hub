@@ -10,6 +10,11 @@
   python scan.py --no-github          Drive folders only
   python scan.py --github --repo owner/repo   one repo
   python scan.py --mark "github:owner/repo/README.md" --status on-hub --video my-video-id
+  python scan.py --baseline        save today's version of every on-hub file that has none yet
+
+When a file is marked on-hub, its version is saved (GitHub: file sha, Drive: changed date and size).
+If the file changes later, the scan lists it as NEEDS UPDATE: the video may teach the old way.
+Mark it on-hub again after the video is fixed, or if the change does not matter.
 
 GitHub scanning uses the gh command (must be logged in). It only reads repos
 that have owner_ok true in config.json, only looks at workflow docs (README,
@@ -156,6 +161,11 @@ def scan(teams, whole):
         if led:
             status = "ON HUB" if led["status"] == "on-hub" else "SKIPPED"
             note = led.get("video") or led.get("reason", "")
+            if status == "ON HUB" and drive_changed(led, st):
+                status = "NEEDS UPDATE"
+                note = f"changed {time.strftime('%Y-%m-%d', time.localtime(st.st_mtime))}. Video {led.get('video', '?')} was checked against it on {led.get('marked', '?')}"
+            elif status == "ON HUB" and "mtime" not in led:
+                note += " (no saved version yet, run --baseline)"
             out.append(dict(rel=rel, status=status, note=note, kind="", size=st.st_size, mtime=st.st_mtime))
             continue
         tk = tokens(p.stem)
@@ -172,8 +182,14 @@ def scan(teams, whole):
             out.append(dict(rel=rel, status="NEW", note=note, kind=kind, size=st.st_size, mtime=st.st_mtime))
     return out
 
+def drive_changed(led, st):
+    """True if a Drive file changed after it was marked on-hub."""
+    if "mtime" not in led:
+        return False
+    return int(st.st_mtime) > led["mtime"] + 2 or st.st_size != led.get("size", st.st_size)
+
 def sort_rows(rows):
-    order = {"NEW": 0, "MAYBE ON HUB": 1, "ASK OWNER": 2, "ON HUB": 3, "SKIPPED": 4}
+    order = {"NEEDS UPDATE": 0, "NEW": 1, "MAYBE ON HUB": 2, "ASK OWNER": 3, "ON HUB": 4, "SKIPPED": 5}
     rows.sort(key=lambda r: (order[r["status"]], r["rel"].lower()))
     return rows
 
@@ -209,6 +225,28 @@ def gh_preview(path, text):
     lines = [l.strip("# ").strip() for l in body.splitlines() if l.strip()]
     first = desc.group(1).strip('"') if desc else " / ".join(lines[:2])
     return "text", f"{len(text.split())} words. {first[:140]}"
+
+def gh_last_change(full, path):
+    """Date and first line of the last commit that touched a file."""
+    try:
+        c = gh([f"repos/{full}/commits?path={urllib.parse.quote(path)}&per_page=1"])[0]["commit"]
+        return c["committer"]["date"][:10], c["message"].splitlines()[0][:60]
+    except (RuntimeError, IndexError, KeyError):
+        return "?", "could not read the change"
+
+def version_of(rel):
+    """The file's current version: GitHub sha, or Drive changed time and size. None if it cannot be read."""
+    if rel.startswith("github:"):
+        owner, repo, path = rel[len("github:"):].split("/", 2)
+        try:
+            return {"sha": gh([f"repos/{owner}/{repo}/contents/{urllib.parse.quote(path)}"])["sha"]}
+        except (RuntimeError, KeyError, TypeError):
+            return None
+    f = Path(CFG["root"]) / rel
+    if not f.exists():
+        return None
+    st = f.stat()
+    return {"mtime": int(st.st_mtime), "size": st.st_size}
 
 def scan_github(only_repos, hub):
     ledger = load_ledger()
@@ -248,7 +286,14 @@ def scan_github(only_repos, hub):
             led = ledger.get(rel)
             if led:
                 st = "ON HUB" if led["status"] == "on-hub" else "SKIPPED"
-                out.append({**base, "status": st, "note": led.get("video") or led.get("reason", "")}); continue
+                note = led.get("video") or led.get("reason", "")
+                if st == "ON HUB" and led.get("sha") and led["sha"] != item["sha"]:
+                    st = "NEEDS UPDATE"
+                    when, msg = gh_last_change(full, path)
+                    note = f"changed {when} ({msg}). Video {led.get('video', '?')} was checked against it on {led.get('marked', '?')}"
+                elif st == "ON HUB" and not led.get("sha"):
+                    note += " (no saved version yet, run --baseline)"
+                out.append({**base, "status": st, "note": note}); continue
             try:
                 text = gh([f"repos/{full}/contents/{urllib.parse.quote(path)}?ref={branch}"], raw=True)
             except RuntimeError as ex:
@@ -294,13 +339,42 @@ def report(rows):
 def mark(rel, status, reason, video):
     target = LEDGER_LOCAL if rel.startswith("github:") else LEDGER
     led = _read(target)
+    old = led.get(rel, {})
     led[rel] = {"status": status}
+    reason = reason or (old.get("reason", "") if old.get("status") == status else "")
+    video = video or (old.get("video", "") if status == "on-hub" else "")
     if reason:
         led[rel]["reason"] = reason
     if video:
         led[rel]["video"] = video
+    if status == "on-hub":
+        v = version_of(rel)
+        if v:
+            led[rel].update(v)
+            led[rel]["marked"] = time.strftime("%Y-%m-%d")
+        else:
+            print(f"(could not read {rel} to save its version; NEEDS UPDATE will not work for it)", file=sys.stderr)
     target.write_text(json.dumps(led, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"ledger: {rel} -> {status}")
+
+def baseline():
+    """Save today's version for every on-hub file that has none yet."""
+    n = 0
+    for target in (LEDGER, LEDGER_LOCAL):
+        led = _read(target)
+        for rel, e in led.items():
+            if rel.startswith("_") or e.get("status") != "on-hub" or "sha" in e or "mtime" in e:
+                continue
+            v = version_of(rel)
+            if v:
+                e.update(v)
+                e.setdefault("marked", time.strftime("%Y-%m-%d"))
+                n += 1
+            else:
+                print(f"(could not read {rel})", file=sys.stderr)
+        if led:
+            target.write_text(json.dumps(led, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(f"baseline: saved the version of {n} file(s)")
 
 if __name__ == "__main__":
     for _s in (sys.stdout, sys.stderr):
@@ -318,8 +392,11 @@ if __name__ == "__main__":
     ap.add_argument("--github", action="store_true", help="scan GitHub repos only")
     ap.add_argument("--no-github", action="store_true", help="scan Drive folders only")
     ap.add_argument("--repo", action="append", help="one GitHub repo (owner/name), can repeat")
+    ap.add_argument("--baseline", action="store_true", help="save today's version of on-hub files that have none yet")
     a = ap.parse_args()
-    if a.mark:
+    if a.baseline:
+        baseline()
+    elif a.mark:
         if not a.status:
             raise SystemExit("--mark needs --status on-hub or skipped")
         mark(a.mark, a.status, a.reason, a.video)

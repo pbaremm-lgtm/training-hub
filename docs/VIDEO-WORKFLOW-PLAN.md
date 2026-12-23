@@ -15,7 +15,7 @@ The scan looks only at teaching material. In GitHub repos, that means the README
 
 ## The flow, step by step
 
-1. **Scan.** Someone types `/hub-video` in Claude Code. Claude scans the Drive folders and the approved GitHub repos, and marks each item New, Maybe on hub, On hub or Skipped.
+1. **Scan.** Someone types `/hub-video` in Claude Code. Claude scans the Drive folders and the approved GitHub repos, and marks each item New, Maybe on hub, On hub, Skipped or Needs update. Needs update means a workflow changed after its video was made, so the video may teach the old way.
 2. **Post ideas.** Claude groups the new items into video ideas (usually one per workflow) and adds them to the private **Video ideas** page. Each idea says what the video would teach and why it is worth making.
 3. **Pick.** The team clicks **Make video** or **Skip** on each idea, with a note (for example "owner said yes").
 4. **Coming soon.** Picked ideas show on the hub's **Coming soon** tab, with only a title and one short line.
@@ -62,6 +62,8 @@ This hub repo is **public**. Anyone can see its files.
 - First workflow video: **AI Crew: how eight helpers check a website for you** (AI Team tab), with a 5-question quiz.
 - Quizzes are now part of the lesson file, and `build.py` adds them to the hub with the video.
 - `setup.bat` now checks the GitHub tool and makes the private `config.local.json`.
+- **Needs update check:** the scan remembers the version of every file a video was made from, and flags the video when that file changes.
+- A **GitHub** button in the hub menu, under Team links.
 - Fixes: videos for the AI Team tab now land on the right tab, and the scan no longer stops on special characters in file names.
 
 ## Next steps

@@ -2,27 +2,45 @@
  "_note": "Which team-folder files are already on the hub or were skipped on purpose. Keys are paths under the scan root. scan.py reads this and --mark updates it.",
  "Avner/AI Training/Claude_Code_Masterclass.mp4": {
   "status": "on-hub",
-  "video": "claude-code-masterclass"
+  "video": "claude-code-masterclass",
+  "mtime": 1783280031,
+  "size": 41629568,
+  "marked": "2026-12-23"
  },
  "Avner/AI Training/Mastering_Agentic_Loops.pptx": {
   "status": "on-hub",
-  "video": "claude-code-agentic-loops"
+  "video": "claude-code-agentic-loops",
+  "mtime": 1783255951,
+  "size": 10612250,
+  "marked": "2026-12-23"
  },
  "Avner/AI Training/The_Persistent_AI_Index.pptx": {
   "status": "on-hub",
-  "video": "persistent-memory"
+  "video": "persistent-memory",
+  "mtime": 1783275302,
+  "size": 15639602,
+  "marked": "2026-12-23"
  },
  "Avner/AI Training/PRP_Context_Engineering_Blueprint.pptx": {
   "status": "on-hub",
-  "video": "prp-workflow"
+  "video": "prp-workflow",
+  "mtime": 1783279944,
+  "size": 15978737,
+  "marked": "2026-12-23"
  },
  "Avner/AI Training/Context_engineering_with_the_PRP_framework.m4a": {
   "status": "on-hub",
-  "video": "prp-workflow"
+  "video": "prp-workflow",
+  "mtime": 1783279933,
+  "size": 3316657,
+  "marked": "2026-12-23"
  },
  "Avner/AI Training/Scaling_Claude_Safely.mp4": {
   "status": "on-hub",
-  "video": "safe-permissions"
+  "video": "safe-permissions",
+  "mtime": 1783280000,
+  "size": 35571727,
+  "marked": "2026-12-23"
  },
  "Avner/AI Training/Engineering_AI_Context.pptx": {
   "status": "skipped",
