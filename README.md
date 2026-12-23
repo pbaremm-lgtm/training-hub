@@ -13,6 +13,10 @@ A simple website where the team watches short training videos, takes quizzes, an
 
 Progress is saved in your own browser only. If you switch computers or clear your browser data, your progress starts over.
 
+## Making new training videos
+
+See [docs/VIDEO-WORKFLOW-PLAN.md](docs/VIDEO-WORKFLOW-PLAN.md) for how team workflows become hub videos, who does what, the privacy rules and the next steps.
+
 ## How the project is set up
 
 ```
