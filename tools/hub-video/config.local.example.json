@@ -1,0 +1,17 @@
+{
+  "_note": "Copy this file to config.local.json and fill it in. config.local.json is never pushed.",
+  "github": {
+    "orgs": [],
+    "repos": {
+      "owner/repo-name": {
+        "team": "ai",
+        "owner_ok": false,
+        "owner": "github-username"
+      }
+    }
+  },
+  "ideas_page": {
+    "slug": "",
+    "url": ""
+  }
+}

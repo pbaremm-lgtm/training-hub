@@ -8,8 +8,8 @@
   python scan.py --mark "Avner/AI Training/x.pptx" --status on-hub --video my-video-id
   python scan.py --github             GitHub repos only (from config.json "github")
   python scan.py --no-github          Drive folders only
-  python scan.py --github --repo pbaremm-lgtm/ai-crew   one repo
-  python scan.py --mark "github:pbaremm-lgtm/ai-crew/README.md" --status on-hub --video ai-crew
+  python scan.py --github --repo owner/repo   one repo
+  python scan.py --mark "github:owner/repo/README.md" --status on-hub --video my-video-id
 
 GitHub scanning uses the gh command (must be logged in). It only reads repos
 that have owner_ok true in config.json, only looks at workflow docs (README,
@@ -25,6 +25,16 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parent.parent
 _ALL = json.loads((HERE / "config.json").read_text(encoding="utf-8"))
+_LOCAL = HERE / "config.local.json"   # private: repo list and ideas page, never pushed
+if _LOCAL.exists():
+    _loc = json.loads(_LOCAL.read_text(encoding="utf-8"))
+    for _k, _v in _loc.items():
+        if _k.startswith("_"):
+            continue
+        if isinstance(_v, dict) and isinstance(_ALL.get(_k), dict):
+            _ALL[_k] = {**_ALL[_k], **_v}
+        else:
+            _ALL[_k] = _v
 CFG = _ALL["scan"]
 GH = _ALL.get("github", {})
 LEDGER = HERE / "ledger.json"

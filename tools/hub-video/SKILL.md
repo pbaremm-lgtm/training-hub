@@ -19,7 +19,7 @@ Tool folder: read `tool-path.txt` next to this file. If it is missing, use
 
 ## Steps
 1. **Scan.** Run `python scan.py` (Drive folders and GitHub repos together; `--github` for GitHub only, `--repo owner/name` for one repo, `--no-github` for Drive only) (add `--team Avner` for one team, `--all --team Avner` to look wider; wide scans also skip sensitive-looking names). Drive files load slowly, so allow a few minutes. Show the user a short table of NEW items only: file, type, size, one line on what it seems to cover. Mention how many were already on the hub.
-2. **Post ideas and read the picks.** The private Video ideas page (`ideas_page` in `config.json`) is where the team decides. With the claude-artifacts tools:
+2. **Post ideas and read the picks.** The private Video ideas page (`ideas_page` in `config.local.json`) is where the team decides. With the claude-artifacts tools:
    - `db_list` collection `ideas` first. Any idea with `status: "make"` is a pick: make those videos (step 3 on). Ideas with `status: "skip"` stay skipped.
    - Group the NEW scan items into ideas (one idea per workflow or topic, usually one per repo) and add each one with `db_write` op `set` on `ideas/<id>`: `title`, `about` (what the video teaches, 1 to 2 plain sentences), `why` (why it is worth a video), `team` (hub tab id), `source` (for example "Private GitHub repo" or "Team Drive"), `length` ("4 min"), `files` (the scan paths), `status: "new"`, `note: ""`, `addedAt` (ms). Never overwrite an idea that already exists.
    - Give the user the page link and say how many new ideas were added. If the user prefers to choose in chat, ask them (multi-select) and set `status` for them.
@@ -36,7 +36,7 @@ Tool folder: read `tool-path.txt` next to this file. If it is missing, use
 8. **Publish only after a clear yes.** Commit `index.html`, the new MP4 under `videos/rec/<team>/`, `lessons/<id>.json` and `ledger.json`, then push. The live site updates in about a minute. Verify the video URL returns 200.
 
 ## GitHub repos
-- Repos are listed in `config.json` under `github.repos`. Only repos with `"owner_ok": true` are read. Others show as ASK OWNER: ask the repo owner first, then set it to true.
+- Repos are listed in `config.local.json` under `github.repos` (on this computer only, never pushed; copy `config.local.example.json` to start). Only repos with `"owner_ok": true` are read. Others show as ASK OWNER: ask the repo owner first, then set it to true.
 - The scan reads only workflow docs: README, SKILL.md, agents, commands, PLAN.md, docs. It skips scripts, old folders and any file that looks like it holds a key, token or password.
 - Most team repos are private, and the hub is public. Teach how to USE the workflow (what to type, what you get back, why it helps). Do not show code, prompts copied word for word, client names, settings files or anything from a SKIPPED file. Source lines look like `GitHub: owner/repo/path`.
 - Usually make one video per repo (the README and SKILL.md together), not one per file. Mark every file you used with `--mark "github:owner/repo/path" --status on-hub --video <id>`.

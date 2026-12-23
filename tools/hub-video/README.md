@@ -37,11 +37,11 @@ Turns teaching material from the team Claude folders into short videos for the S
 
 ## GitHub repos
 
-The scan also reads team GitHub repos listed in `config.json` under `github`. Run `scan.bat` as usual, or `python scan.py --github` for GitHub only.
+The scan also reads team GitHub repos listed in `config.local.json` under `github`. That file stays on this computer and is never pushed, so repo names stay private. Copy `config.local.example.json` to `config.local.json` to start. Run `scan.bat` as usual, or `python scan.py --github` for GitHub only.
 
 - A repo is read only when its owner said yes (`"owner_ok": true`). Others show as ASK OWNER.
 - Only workflow docs are read (README, SKILL.md, agents, commands, docs). Files that look like they hold a key or password are skipped.
-- To add a teammate's repo: they add your GitHub account as a collaborator (read access is enough), then add the repo to `config.json`.
+- To add a teammate's repo: they add your GitHub account as a collaborator (read access is enough), then add the repo to `config.local.json`.
 - You need the GitHub command line tool, logged in (`gh auth login`).
 
 ## Good to know

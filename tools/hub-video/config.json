@@ -66,15 +66,9 @@
     "default_hub_team": "ai"
   },
   "github": {
-    "_note": "Team GitHub repos to scan for workflow docs. Only repos with owner_ok true are read. Add an org to 'orgs' to list its repos automatically (they show as ASK OWNER until you add them here with owner_ok true).",
+    "_note": "Repo list and orgs live in config.local.json (stays on this computer, never pushed). Copy config.local.example.json to config.local.json to start. Only repos with owner_ok true are read.",
     "orgs": [],
-    "repos": {
-      "pbaremm-lgtm/ai-crew": {
-        "team": "ai",
-        "owner_ok": true,
-        "owner": "pbaremm-lgtm"
-      }
-    },
+    "repos": {},
     "doc_patterns": [
       "README.md",
       "*/README.md",
@@ -112,10 +106,5 @@
       "(?i)(api[_-]?key|secret|password|token)\\s*[:=]\\s*['\"][^'\"\\s]{8,}['\"]",
       "[?&](token|key|sig)=[A-Za-z0-9%._-]{16,}"
     ]
-  },
-  "ideas_page": {
-    "_note": "Private claude.ai page where the team picks which ideas become videos. Ideas live in its database collection 'ideas'.",
-    "slug": "06f2d219-ecae-42a5-b358-a658e78c580e",
-    "url": "https://claude.ai/artifact/1rmRUKmZmfR26QjHsQsLDj"
   }
 }
