@@ -19,9 +19,9 @@ The scan looks only at teaching material. In GitHub repos, that means the README
 2. **Post ideas.** Claude groups the new items into video ideas (usually one per workflow) and adds them to the private **Video ideas** page. Each idea says what the video would teach and why it is worth making.
 3. **Pick.** The team clicks **Make video** or **Skip** on each idea, with a note (for example "owner said yes").
 4. **Coming soon.** Picked ideas show on the hub's **Coming soon** tab, with only a title and one short line.
-5. **Build.** Claude writes the lesson, checks every fact against its sources, and builds the video.
+5. **Build.** Claude writes the lesson and a short quiz, checks every fact against its sources, and builds the video.
 6. **Check.** A person looks at every slide and watches the video.
-7. **Publish.** After a clear yes, the video goes on its team's tab and the idea moves to "On the hub". It comes off Coming soon at the same time.
+7. **Publish.** After a clear yes, the video and its quiz go on its team's tab and the idea moves to "On the hub". It comes off Coming soon at the same time.
 
 ## Who does what
 
@@ -52,13 +52,16 @@ This hub repo is **public**. Anyone can see its files.
 - Every fact has a source in the lesson file. Claude Code facts are checked against the official docs.
 - Plain model names (Opus, Sonnet, Haiku), no version numbers.
 - Custom team commands (like `/crew`) are called our own commands, not built-in ones.
+- Every video gets a quiz of 4 or 5 questions, like the other team videos.
 
 ## Done so far
 
 - GitHub scan added to the `/hub-video` tool, with owner approval and key and password checks.
 - Private Video ideas page with Make video and Skip buttons.
 - Coming soon tab on the hub.
-- First workflow video: **AI Crew: how eight helpers check a website for you** (AI Team tab).
+- First workflow video: **AI Crew: how eight helpers check a website for you** (AI Team tab), with a 5-question quiz.
+- Quizzes are now part of the lesson file, and `build.py` adds them to the hub with the video.
+- `setup.bat` now checks the GitHub tool and makes the private `config.local.json`.
 - Fixes: videos for the AI Team tab now land on the right tab, and the scan no longer stops on special characters in file names.
 
 ## Next steps
@@ -67,8 +70,7 @@ This hub repo is **public**. Anyone can see its files.
 2. Sort the new Drive items into a short list of the strongest ideas, and post those to the Video ideas page.
 3. Share the Video ideas page with the team as Contributors, so they can click Make video and Skip.
 4. Optional: a weekly GitHub-only scan that adds new ideas automatically. (The Drive folders can only be read from the hub owner's computer.)
-5. Optional: a short quiz for each workflow video, like the lesson quizzes.
-6. Keep videos small (slide videos are usually 4 to 8 MB). Keep the GitHub Pages site as the main copy of the hub.
+5. Keep videos small (slide videos are usually 4 to 8 MB). Keep the GitHub Pages site as the main copy of the hub.
 
 ## How to run it
 

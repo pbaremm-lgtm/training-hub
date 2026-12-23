@@ -123,6 +123,13 @@ def check(lesson):
             warns.append(f"slide {i}: {len(words)} words of narration is long for one slide")
         if s.get("ch") and s["ch"] > len(lesson["chapters"]):
             errs.append(f"slide {i}: chapter {s['ch']} does not exist")
+    for i, x in enumerate(lesson.get("quiz", [])):
+        if not (x.get("q") and isinstance(x.get("a"), list) and len(x["a"]) >= 2 and isinstance(x.get("c"), int) and 0 <= x["c"] < len(x["a"]) and x.get("why")):
+            errs.append(f"quiz question {i + 1}: needs q, a (2 or more answers), c (index of the right answer) and why")
+    if lesson.get("quiz"):
+        cs = [x.get("c") for x in lesson["quiz"]]
+        if len(cs) > 2 and len(set(cs)) == 1:
+            warns.append("quiz: the right answer is always in the same place. Mix it up")
     total = sum(len(s.get("say", "").split()) for s in lesson.get("slides", []))
     mins = total / 135
     if mins > 7:
@@ -257,6 +264,27 @@ def add_to_hub(lesson, rel_file, seconds):
     return True
 
 
+def add_quiz(lesson, vid):
+    """Put the lesson's quiz into VQUIZ in index.html, keyed by the video file name."""
+    quiz = lesson.get("quiz")
+    if not quiz:
+        print("hub: no quiz in the lesson file (add a 'quiz' list to give this video a quiz)")
+        return False
+    idx = REPO / "index.html"
+    s = idx.read_text(encoding="utf-8")
+    if re.search(r"^\s*'%s':\s*\[" % re.escape(vid), s, re.M):
+        print("hub: quiz already listed, nothing to add")
+        return False
+    q0 = s.index("const VQUIZ = {")
+    q1 = match_close(s, q0 + len("const VQUIZ = "), "{", "}")
+    j = lambda v: json.dumps(v, ensure_ascii=False)
+    rows = ",\n".join(f"    {{q:{j(x['q'])}, a:{j(x['a'])}, c:{int(x['c'])}, why:{j(x['why'])}}}" for x in quiz)
+    before = s[:q1].rstrip()
+    s = before + ",\n  '" + vid + "': [\n" + rows + "\n  ]\n" + s[q1:]
+    idx.write_text(s, encoding="utf-8")
+    print(f"hub: quiz added ({len(quiz)} questions)")
+    return True
+
 # ------------------------------------------------------------------ build
 def build(lesson_path, add_hub=False, check_only=False, sheet=True):
     lesson = json.loads(Path(lesson_path).read_text(encoding="utf-8"))
@@ -337,6 +365,7 @@ def build(lesson_path, add_hub=False, check_only=False, sheet=True):
         print(f"contact sheet: {wd / 'contact-sheet.png'}")
     if add_hub:
         add_to_hub(lesson, rel, seconds)
+        add_quiz(lesson, vid)
     else:
         print("hub: not added yet. Run again with --add-to-hub when the video looks right")
 

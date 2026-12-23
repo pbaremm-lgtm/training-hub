@@ -708,6 +708,13 @@ const VQUIZ = {
     {q:'The allow list and the deny list disagree. Which one wins?', a:['Allow','Deny','The newest one'], c:1, why:'Deny rules always block.'},
     {q:'Where is it okay to use YOLO mode?', a:['Inside an isolated dev container','On your own computer','In any project you trust'], c:0, why:'It runs everything without asking, so keep it away from real files.'},
     {q:'What do git worktrees do?', a:['Block risky commands','Give each branch its own folder','Back up files before a delete'], c:1, why:'Agents can work side by side without overwriting each other.'}
+  ],
+  'ai-crew': [
+    {q:"What does the AI Crew hand back at the end of a job?", a:["A changed website", "One spreadsheet of fixes to review", "An email to the practice"], c:1, why:"You get report.xlsx. A person reviews each row, then edits the site."},
+    {q:"Which helper does the last check before you get the work?", a:["Verity", "Desk", "Scout"], c:0, why:"Verity checks that nothing was missed and every fix is right."},
+    {q:"A research, images, WebP or code job needs what from you?", a:["Your wp-admin password", "Nothing extra", "A WordPress export"], c:2, why:"In wp-admin go to Tools, Export, All content. Words jobs need nothing extra."},
+    {q:"Who decides the wording of a medical claim fix?", a:["A doctor", "Sage", "The crew, on its own"], c:0, why:"The crew suggests. A doctor OKs every medical claim fix."},
+    {q:"Why do the helpers run one at a time?", a:["So the video is shorter", "To stay inside account usage limits", "Because Chrome can only open one tab"], c:1, why:"Running one helper at a time keeps the job inside usage limits."}
   ]
 };
 /* only videos in a team folder (videos/rec/TEAM/) get quizzes; the first AI Team recordings share file names with the enhanced ones */

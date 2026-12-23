@@ -10,7 +10,7 @@ A simple website where the team watches short training videos, takes quizzes, an
 - **Quizzes:** one quiz for each lesson. Each takes about 3 to 5 minutes. Type your name and pick your team (AI, Dev, or Design) to start.
 - **Prompts:** copy-and-paste prompts for the team.
 - **Coming soon:** training videos the team is making next. It shows only a title, a team and one short line.
-- **Team videos:** videos for the AI Team, AI Team enhanced, Design Team, Web Team, and Avner AI Training. Each team tab has a passcode. The AI Team tab now has the **AI Crew workflow** video.
+- **Team videos:** videos for the AI Team, AI Team enhanced, Design Team, Web Team, and Avner AI Training. Each team tab has a passcode. The AI Team tab now has the **AI Crew workflow** video. Most team videos have a short quiz.
 
 Progress is saved in your own browser only. If you switch computers or clear your browser data, your progress starts over.
 

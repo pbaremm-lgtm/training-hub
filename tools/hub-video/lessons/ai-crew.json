@@ -7,7 +7,13 @@
  "short": "AI Crew",
  "title1": "AI",
  "title2": "Crew",
- "chapters": ["What it is", "Meet the crew", "Run a job", "The report", "Rules"],
+ "chapters": [
+  "What it is",
+  "Meet the crew",
+  "Run a job",
+  "The report",
+  "Rules"
+ ],
  "sources": [
   "AI Crew repo: README.md (crew table, workflow, commands, rules, known traps)",
   "AI Crew repo: skill/crew/SKILL.md (steps, forms, report tabs, live reading, rules)",
@@ -15,131 +21,449 @@
   "Claude Code docs: skills live in ~/.claude/skills and run with /name; subagents live in ~/.claude/agents"
  ],
  "slides": [
-  {"kind": "title",
-   "say": "Welcome to the AI Crew. The AI Crew is a team of Claude Code helpers that checks a practice website for you. You give it one job. It hands back one spreadsheet of fixes for a person to review. In this video we cover what it is, who is on the crew, how to run a job, what the report looks like, and the rules it follows."},
-
-  {"ch": 1, "kick": "1 · WHAT IT IS", "title": "One job in, one spreadsheet out",
+  {
+   "kind": "title",
+   "say": "Welcome to the AI Crew. The AI Crew is a team of Claude Code helpers that checks a practice website for you. You give it one job. It hands back one spreadsheet of fixes for a person to review. In this video we cover what it is, who is on the crew, how to run a job, what the report looks like, and the rules it follows."
+  },
+  {
+   "ch": 1,
+   "kick": "1 · WHAT IT IS",
+   "title": "One job in, one spreadsheet out",
    "body": [
-    {"type": "cards", "cols": 3, "items": [
-     {"num": 1, "title": "You give one job", "desc": "A ClickUp task link, or plain words like: Dr. Smith retired, find every page that names him."},
-     {"num": 2, "title": "The crew reads the site", "desc": "It finds what to change, writes the fix, and checks its own work."},
-     {"num": 3, "title": "You get report.xlsx", "desc": "One spreadsheet. A person reviews each row, then edits the site."}
-    ]},
-    {"type": "callout", "kind": "info", "text": "The crew only reads client websites. It never edits, uploads or publishes anything."}
+    {
+     "type": "cards",
+     "cols": 3,
+     "items": [
+      {
+       "num": 1,
+       "title": "You give one job",
+       "desc": "A ClickUp task link, or plain words like: Dr. Smith retired, find every page that names him."
+      },
+      {
+       "num": 2,
+       "title": "The crew reads the site",
+       "desc": "It finds what to change, writes the fix, and checks its own work."
+      },
+      {
+       "num": 3,
+       "title": "You get report.xlsx",
+       "desc": "One spreadsheet. A person reviews each row, then edits the site."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "info",
+     "text": "The crew only reads client websites. It never edits, uploads or publishes anything."
+    }
    ],
-   "say": "Here is the whole idea. You give the crew one job. That can be a ClickUp task link, or plain words, like: Doctor Smith retired, find every page that names him. The crew reads the site, finds what needs to change, writes the fix, and checks its own work. You get back one spreadsheet. The crew never edits the site. A person reviews each row and makes the changes."},
-
-  {"ch": 1, "kick": "1 · WHAT IT IS", "title": "What the crew can check",
+   "say": "Here is the whole idea. You give the crew one job. That can be a ClickUp task link, or plain words, like: Doctor Smith retired, find every page that names him. The crew reads the site, finds what needs to change, writes the fix, and checks its own work. You get back one spreadsheet. The crew never edits the site. A person reviews each row and makes the changes."
+  },
+  {
+   "ch": 1,
+   "kick": "1 · WHAT IT IS",
+   "title": "What the crew can check",
    "body": [
-    {"type": "cards", "cols": 3, "items": [
-     {"title": "Words", "desc": "Every page that mentions a name or topic, with the exact Before and After text.", "tag": "words"},
-     {"title": "Medical claims", "desc": "Is a drug, device or treatment really FDA approved for that use?", "tag": "research"},
-     {"title": "Blurry images", "desc": "Sharper copies of photos that are too small or blurry.", "tag": "images"},
-     {"title": "Image size", "desc": "Smaller WebP copies of JPG and PNG images, so pages load faster.", "tag": "webp"},
-     {"title": "HTML problems", "desc": "Broken links, missing alt text and heading order, fixed without changing any words.", "tag": "code"},
-     {"title": "Team task lists", "desc": "Which rows on a task list are really done on the live site.", "tag": "recheck"}
-    ]}
+    {
+     "type": "cards",
+     "cols": 3,
+     "items": [
+      {
+       "title": "Words",
+       "desc": "Every page that mentions a name or topic, with the exact Before and After text.",
+       "tag": "words"
+      },
+      {
+       "title": "Medical claims",
+       "desc": "Is a drug, device or treatment really FDA approved for that use?",
+       "tag": "research"
+      },
+      {
+       "title": "Blurry images",
+       "desc": "Sharper copies of photos that are too small or blurry.",
+       "tag": "images"
+      },
+      {
+       "title": "Image size",
+       "desc": "Smaller WebP copies of JPG and PNG images, so pages load faster.",
+       "tag": "webp"
+      },
+      {
+       "title": "HTML problems",
+       "desc": "Broken links, missing alt text and heading order, fixed without changing any words.",
+       "tag": "code"
+      },
+      {
+       "title": "Team task lists",
+       "desc": "Which rows on a task list are really done on the live site.",
+       "tag": "recheck"
+      }
+     ]
+    }
    ],
-   "say": "The crew can do six kinds of checks. Words finds every page that mentions a name or topic. Research checks medical claims against FDA records. Images makes sharper copies of blurry photos. WebP makes smaller image copies so pages load faster. Code fixes HTML problems like broken links and missing alt text. And recheck looks at a team task list and tells you which rows are really done on the live site."},
-
-  {"ch": 2, "kick": "2 · MEET THE CREW", "title": "Eight helpers, each with one job",
+   "say": "The crew can do six kinds of checks. Words finds every page that mentions a name or topic. Research checks medical claims against FDA records. Images makes sharper copies of blurry photos. WebP makes smaller image copies so pages load faster. Code fixes HTML problems like broken links and missing alt text. And recheck looks at a team task list and tells you which rows are really done on the live site."
+  },
+  {
+   "ch": 2,
+   "kick": "2 · MEET THE CREW",
+   "title": "Eight helpers, each with one job",
    "body": [
-    {"type": "cards", "cols": 4, "items": [
-     {"title": "Desk", "desc": "Reads the request and picks the checks the job needs."},
-     {"title": "Scout", "desc": "Scans the site for everything the job needs."},
-     {"title": "Sage", "desc": "Checks medical claims against FDA records."},
-     {"title": "Fixer", "desc": "Writes the exact Before and After text."},
-     {"title": "Pixel", "desc": "Makes sharper copies of blurry images."},
-     {"title": "Webby", "desc": "Makes smaller WebP copies."},
-     {"title": "Coder", "desc": "Fixes HTML without changing words."},
-     {"title": "Verity", "desc": "The last check before you get the work."}
-    ]}
+    {
+     "type": "cards",
+     "cols": 4,
+     "items": [
+      {
+       "title": "Desk",
+       "desc": "Reads the request and picks the checks the job needs."
+      },
+      {
+       "title": "Scout",
+       "desc": "Scans the site for everything the job needs."
+      },
+      {
+       "title": "Sage",
+       "desc": "Checks medical claims against FDA records."
+      },
+      {
+       "title": "Fixer",
+       "desc": "Writes the exact Before and After text."
+      },
+      {
+       "title": "Pixel",
+       "desc": "Makes sharper copies of blurry images."
+      },
+      {
+       "title": "Webby",
+       "desc": "Makes smaller WebP copies."
+      },
+      {
+       "title": "Coder",
+       "desc": "Fixes HTML without changing words."
+      },
+      {
+       "title": "Verity",
+       "desc": "The last check before you get the work."
+      }
+     ]
+    }
    ],
-   "say": "Meet the eight helpers. Desk reads your request and picks which checks the job needs. Scout scans the site. Sage checks medical claims against FDA records. Fixer writes the exact Before and After text. Pixel makes sharper copies of blurry images. Webby makes smaller WebP copies. Coder fixes HTML without changing any words. And Verity is the last check, before you get the work."},
-
-  {"ch": 2, "kick": "2 · MEET THE CREW", "title": "They work one at a time, in order",
+   "say": "Meet the eight helpers. Desk reads your request and picks which checks the job needs. Scout scans the site. Sage checks medical claims against FDA records. Fixer writes the exact Before and After text. Pixel makes sharper copies of blurry images. Webby makes smaller WebP copies. Coder fixes HTML without changing any words. And Verity is the last check, before you get the work."
+  },
+  {
+   "ch": 2,
+   "kick": "2 · MEET THE CREW",
+   "title": "They work one at a time, in order",
    "body": [
-    {"type": "html", "html_": "<div class=\"grid c5\"><div class=\"card\"><div class=\"num\">1</div><h3>Desk</h3><p>plans</p></div><div class=\"card\"><div class=\"num\">2</div><h3>Scout</h3><p>scans</p></div><div class=\"card\"><div class=\"num\">3</div><h3>Sage</h3><p>research jobs only</p></div><div class=\"card\"><div class=\"num\">4</div><h3>Fixers</h3><p>only the ones needed</p></div><div class=\"card good\"><div class=\"num\">5</div><h3>Verity</h3><p>final check</p></div></div>"},
-    {"type": "callout", "kind": "info", "text": "One helper at a time keeps the job inside your account's usage limits."}
+    {
+     "type": "html",
+     "html_": "<div class=\"grid c5\"><div class=\"card\"><div class=\"num\">1</div><h3>Desk</h3><p>plans</p></div><div class=\"card\"><div class=\"num\">2</div><h3>Scout</h3><p>scans</p></div><div class=\"card\"><div class=\"num\">3</div><h3>Sage</h3><p>research jobs only</p></div><div class=\"card\"><div class=\"num\">4</div><h3>Fixers</h3><p>only the ones needed</p></div><div class=\"card good\"><div class=\"num\">5</div><h3>Verity</h3><p>final check</p></div></div>"
+    },
+    {
+     "type": "callout",
+     "kind": "info",
+     "text": "One helper at a time keeps the job inside your account's usage limits."
+    }
    ],
-   "say": "The helpers do not all run at once. They go one at a time, in order. Desk plans the job. Scout scans. Sage runs only for research jobs. Then only the fixers the job needs. Verity checks everything last. Running one at a time keeps the job inside your account's usage limits."},
-
-  {"ch": 3, "kick": "3 · RUN A JOB", "title": "Type /crew in Claude Code",
+   "say": "The helpers do not all run at once. They go one at a time, in order. Desk plans the job. Scout scans. Sage runs only for research jobs. Then only the fixers the job needs. Verity checks everything last. Running one at a time keeps the job inside your account's usage limits."
+  },
+  {
+   "ch": 3,
+   "kick": "3 · RUN A JOB",
+   "title": "Type /crew in Claude Code",
    "body": [
-    {"type": "split",
-     "left": [{"type": "term", "label": "Claude Code", "code": "/crew <ClickUp task link>\n/crew Dr. Smith retired, find\n      every page that names him\n/crew recheck <task list sheet>\n/crew check"}],
-     "right": [{"type": "cards", "cols": 1, "items": [
-      {"title": "Task or plain words", "desc": "Start a full job from a ClickUp task or a typed request."},
-      {"title": "recheck", "desc": "Checks a team task list against the live site, and adds a Still To Do tab."},
-      {"title": "check", "desc": "Lists open tasks in the AI Crew list in ClickUp."}
-     ]}]}
+    {
+     "type": "split",
+     "left": [
+      {
+       "type": "term",
+       "label": "Claude Code",
+       "code": "/crew <ClickUp task link>\n/crew Dr. Smith retired, find\n      every page that names him\n/crew recheck <task list sheet>\n/crew check"
+      }
+     ],
+     "right": [
+      {
+       "type": "cards",
+       "cols": 1,
+       "items": [
+        {
+         "title": "Task or plain words",
+         "desc": "Start a full job from a ClickUp task or a typed request."
+        },
+        {
+         "title": "recheck",
+         "desc": "Checks a team task list against the live site, and adds a Still To Do tab."
+        },
+        {
+         "title": "check",
+         "desc": "Lists open tasks in the AI Crew list in ClickUp."
+        }
+       ]
+      }
+     ]
+    }
    ],
-   "say": "To start, type slash crew in Claude Code. Slash crew is our own team command, not a built-in one. Add a ClickUp task link, or type the job in plain words. Slash crew recheck takes a team task list and checks it against the live site. It hands back the same sheet with a Still To Do tab. And slash crew check lists the open tasks in the AI Crew list in ClickUp."},
-
-  {"ch": 3, "kick": "3 · RUN A JOB", "title": "What each kind of job needs",
+   "say": "To start, type slash crew in Claude Code. Slash crew is our own team command, not a built-in one. Add a ClickUp task link, or type the job in plain words. Slash crew recheck takes a team task list and checks it against the live site. It hands back the same sheet with a Still To Do tab. And slash crew check lists the open tasks in the AI Crew list in ClickUp."
+  },
+  {
+   "ch": 3,
+   "kick": "3 · RUN A JOB",
+   "title": "What each kind of job needs",
    "body": [
-    {"type": "table", "head": ["Job", "What you need"], "rows": [
-     ["Words", "Nothing extra. The crew reads the live site in your own Chrome."],
-     ["Research, images, WebP, code", "A WordPress export: wp-admin, Tools, Export, All content."],
-     ["Images (best results)", "Also a copy of the site's wp-content/uploads folder."]
-    ]},
-    {"type": "callout", "kind": "warn", "text": "Several Chromes can be linked to one account. Check the crew is using the Chrome on your own computer."}
+    {
+     "type": "table",
+     "head": [
+      "Job",
+      "What you need"
+     ],
+     "rows": [
+      [
+       "Words",
+       "Nothing extra. The crew reads the live site in your own Chrome."
+      ],
+      [
+       "Research, images, WebP, code",
+       "A WordPress export: wp-admin, Tools, Export, All content."
+      ],
+      [
+       "Images (best results)",
+       "Also a copy of the site's wp-content/uploads folder."
+      ]
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "warn",
+     "text": "Several Chromes can be linked to one account. Check the crew is using the Chrome on your own computer."
+    }
    ],
-   "say": "Some jobs need a file from you. A words job needs nothing extra. The crew reads the live site in your own Chrome. Research, images, WebP and code jobs need a WordPress export. In wp-admin, go to Tools, then Export, then All content. For the best image results, also give it a copy of the uploads folder. One tip. If more than one Chrome is linked to your account, make sure the crew is using the one on your computer."},
-
-  {"ch": 4, "kick": "4 · THE REPORT", "title": "Everything lands in report.xlsx",
+   "say": "Some jobs need a file from you. A words job needs nothing extra. The crew reads the live site in your own Chrome. Research, images, WebP and code jobs need a WordPress export. In wp-admin, go to Tools, then Export, then All content. For the best image results, also give it a copy of the uploads folder. One tip. If more than one Chrome is linked to your account, make sure the crew is using the one on your computer."
+  },
+  {
+   "ch": 4,
+   "kick": "4 · THE REPORT",
+   "title": "Everything lands in report.xlsx",
    "body": [
-    {"type": "table", "head": ["Tab", "What is in it"], "rows": [
-     ["Task List", "One row per fix: page, Before, After, instructions, Status, Crew check"],
-     ["Claims and FDA research", "Each claim with its verdict and an FDA source link"],
-     ["Images and Code", "The full scan detail, with sharper and smaller image files"],
-     ["Crew audit", "Verity's check of every text row"]
-    ]}
+    {
+     "type": "table",
+     "head": [
+      "Tab",
+      "What is in it"
+     ],
+     "rows": [
+      [
+       "Task List",
+       "One row per fix: page, Before, After, instructions, Status, Crew check"
+      ],
+      [
+       "Claims and FDA research",
+       "Each claim with its verdict and an FDA source link"
+      ],
+      [
+       "Images and Code",
+       "The full scan detail, with sharper and smaller image files"
+      ],
+      [
+       "Crew audit",
+       "Verity's check of every text row"
+      ]
+     ]
+    }
    ],
-   "say": "Everything lands in one file called report dot xlsx. The first tab is the Task List. Each row is one fix, with the page, the Before text, the After text, the instructions, a Status, and a Crew check column. Other tabs hold the claims with their FDA verdicts and source links, the image and code details, and Verity's audit. Rows turn green when you set the Status to Done."},
-
-  {"ch": 4, "kick": "4 · THE REPORT", "title": "You are the final reviewer",
+   "say": "Everything lands in one file called report dot xlsx. The first tab is the Task List. Each row is one fix, with the page, the Before text, the After text, the instructions, a Status, and a Crew check column. Other tabs hold the claims with their FDA verdicts and source links, the image and code details, and Verity's audit. Rows turn green when you set the Status to Done."
+  },
+  {
+   "ch": 4,
+   "kick": "4 · THE REPORT",
+   "title": "You are the final reviewer",
    "body": [
-    {"type": "cards", "cols": 3, "items": [
-     {"num": 1, "title": "Read each row", "desc": "Check the Before and After make sense on the real page."},
-     {"num": 2, "title": "Ask a doctor", "desc": "Every medical claim fix needs a doctor's OK."},
-     {"num": 3, "title": "Then edit the site", "desc": "Make the change yourself, and mark the row Done."}
-    ]},
-    {"type": "callout", "kind": "warn", "text": "The crew suggests. A person decides. FDA verdicts are not legal advice."}
+    {
+     "type": "cards",
+     "cols": 3,
+     "items": [
+      {
+       "num": 1,
+       "title": "Read each row",
+       "desc": "Check the Before and After make sense on the real page."
+      },
+      {
+       "num": 2,
+       "title": "Ask a doctor",
+       "desc": "Every medical claim fix needs a doctor's OK."
+      },
+      {
+       "num": 3,
+       "title": "Then edit the site",
+       "desc": "Make the change yourself, and mark the row Done."
+      }
+     ]
+    },
+    {
+     "type": "callout",
+     "kind": "warn",
+     "text": "The crew suggests. A person decides. FDA verdicts are not legal advice."
+    }
    ],
-   "say": "You are always the final reviewer. Read each row, and check the Before and After make sense on the real page. Every fix to a medical claim needs a doctor's OK. The crew suggests the wording. A doctor decides. When a row looks right, make the change on the site yourself, then mark the row Done."},
-
-  {"ch": 5, "kick": "5 · RULES", "title": "Rules the crew always follows",
+   "say": "You are always the final reviewer. Read each row, and check the Before and After make sense on the real page. Every fix to a medical claim needs a doctor's OK. The crew suggests the wording. A doctor decides. When a row looks right, make the change on the site yourself, then mark the row Done."
+  },
+  {
+   "ch": 5,
+   "kick": "5 · RULES",
+   "title": "Rules the crew always follows",
    "body": [
-    {"type": "cards", "cols": 2, "items": [
-     {"cls": "good", "title": "Read-only", "desc": "No edits, uploads, logins or publishing on any client site."},
-     {"cls": "good", "title": "No bot-check tricks", "desc": "It never fakes a browser or gets around a CAPTCHA."},
-     {"cls": "good", "title": "Images stay on your computer", "desc": "The upscaler runs offline. A face that looks changed is a fail."},
-     {"cls": "good", "title": "Sources, not guesses", "desc": "Every FDA verdict comes with a link to the FDA record."}
-    ]}
+    {
+     "type": "cards",
+     "cols": 2,
+     "items": [
+      {
+       "cls": "good",
+       "title": "Read-only",
+       "desc": "No edits, uploads, logins or publishing on any client site."
+      },
+      {
+       "cls": "good",
+       "title": "No bot-check tricks",
+       "desc": "It never fakes a browser or gets around a CAPTCHA."
+      },
+      {
+       "cls": "good",
+       "title": "Images stay on your computer",
+       "desc": "The upscaler runs offline. A face that looks changed is a fail."
+      },
+      {
+       "cls": "good",
+       "title": "Sources, not guesses",
+       "desc": "Every FDA verdict comes with a link to the FDA record."
+      }
+     ]
+    }
    ],
-   "say": "The crew follows a few rules every time. It is read-only. No edits, uploads, logins, or publishing on any client site. It never fakes a browser or tries to get around a CAPTCHA. Images stay on your computer, because the upscaler runs offline. If a person's face looks changed, that image fails. And every FDA verdict comes with a link to the real record, never a guess."},
-
-  {"ch": 5, "kick": "5 · RULES", "title": "One trap to know about",
+   "say": "The crew follows a few rules every time. It is read-only. No edits, uploads, logins, or publishing on any client site. It never fakes a browser or tries to get around a CAPTCHA. Images stay on your computer, because the upscaler runs offline. If a person's face looks changed, that image fails. And every FDA verdict comes with a link to the real record, never a guess."
+  },
+  {
+   "ch": 5,
+   "kick": "5 · RULES",
+   "title": "One trap to know about",
    "body": [
-    {"type": "split",
-     "left": [{"type": "cards", "cols": 1, "items": [
-      {"cls": "bad", "title": "Logged in to wp-admin?", "desc": "Draft pages still open for you. A page can look live when it is really a Draft."}
-     ]}],
-     "right": [{"type": "cards", "cols": 1, "items": [
-      {"cls": "good", "title": "The crew checks for you", "desc": "It asks WordPress for the real status. If the page is not public, the task counts as done."}
-     ]}]}
+    {
+     "type": "split",
+     "left": [
+      {
+       "type": "cards",
+       "cols": 1,
+       "items": [
+        {
+         "cls": "bad",
+         "title": "Logged in to wp-admin?",
+         "desc": "Draft pages still open for you. A page can look live when it is really a Draft."
+        }
+       ]
+      }
+     ],
+     "right": [
+      {
+       "type": "cards",
+       "cols": 1,
+       "items": [
+        {
+         "cls": "good",
+         "title": "The crew checks for you",
+         "desc": "It asks WordPress for the real status. If the page is not public, the task counts as done."
+        }
+       ]
+      }
+     ]
+    }
    ],
-   "say": "Here is one trap to know about. If your Chrome is logged in to wp-admin, Draft pages still open for you. So a page you set to Draft can look like it is still live. The crew knows this. It asks WordPress for the page's real status. If the page is not public, the task counts as done."},
-
-  {"kind": "recap", "title": "Recap",
-   "body": [{"type": "recap", "rows": [
-    ["Start a job", "/crew", "a ClickUp task or plain words"],
-    ["Eight helpers", "Desk to Verity", "one at a time, in order"],
-    ["Words jobs", "Chrome", "no export needed"],
-    ["Other jobs", "export.xml", "WordPress export"],
-    ["You get", "report.xlsx", "a person reviews every row"]
-   ]}],
-   "say": "Let's recap. Type slash crew with a ClickUp task or plain words. Eight helpers work one at a time, from Desk to Verity. Words jobs read the live site in your Chrome. Other jobs need a WordPress export. You get one report, and a person reviews every row before anyone edits the site."}
+   "say": "Here is one trap to know about. If your Chrome is logged in to wp-admin, Draft pages still open for you. So a page you set to Draft can look like it is still live. The crew knows this. It asks WordPress for the page's real status. If the page is not public, the task counts as done."
+  },
+  {
+   "kind": "recap",
+   "title": "Recap",
+   "body": [
+    {
+     "type": "recap",
+     "rows": [
+      [
+       "Start a job",
+       "/crew",
+       "a ClickUp task or plain words"
+      ],
+      [
+       "Eight helpers",
+       "Desk to Verity",
+       "one at a time, in order"
+      ],
+      [
+       "Words jobs",
+       "Chrome",
+       "no export needed"
+      ],
+      [
+       "Other jobs",
+       "export.xml",
+       "WordPress export"
+      ],
+      [
+       "You get",
+       "report.xlsx",
+       "a person reviews every row"
+      ]
+     ]
+    }
+   ],
+   "say": "Let's recap. Type slash crew with a ClickUp task or plain words. Eight helpers work one at a time, from Desk to Verity. Words jobs read the live site in your Chrome. Other jobs need a WordPress export. You get one report, and a person reviews every row before anyone edits the site."
+  }
+ ],
+ "quiz": [
+  {
+   "q": "What does the AI Crew hand back at the end of a job?",
+   "a": [
+    "A changed website",
+    "One spreadsheet of fixes to review",
+    "An email to the practice"
+   ],
+   "c": 1,
+   "why": "You get report.xlsx. A person reviews each row, then edits the site."
+  },
+  {
+   "q": "Which helper does the last check before you get the work?",
+   "a": [
+    "Verity",
+    "Desk",
+    "Scout"
+   ],
+   "c": 0,
+   "why": "Verity checks that nothing was missed and every fix is right."
+  },
+  {
+   "q": "A research, images, WebP or code job needs what from you?",
+   "a": [
+    "Your wp-admin password",
+    "Nothing extra",
+    "A WordPress export"
+   ],
+   "c": 2,
+   "why": "In wp-admin go to Tools, Export, All content. Words jobs need nothing extra."
+  },
+  {
+   "q": "Who decides the wording of a medical claim fix?",
+   "a": [
+    "A doctor",
+    "Sage",
+    "The crew, on its own"
+   ],
+   "c": 0,
+   "why": "The crew suggests. A doctor OKs every medical claim fix."
+  },
+  {
+   "q": "Why do the helpers run one at a time?",
+   "a": [
+    "So the video is shorter",
+    "To stay inside account usage limits",
+    "Because Chrome can only open one tab"
+   ],
+   "c": 1,
+   "why": "Running one helper at a time keeps the job inside usage limits."
+  }
  ]
 }
