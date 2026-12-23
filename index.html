@@ -160,6 +160,7 @@ footer{margin-top:50px;padding-top:18px;border-top:1px solid var(--line);color:v
 /* team sections + login */
 nav a .lk{margin-left:auto;width:16px;height:16px;stroke:var(--mute)}
 nav a em + .lk{margin-left:6px}
+nav a.ext svg:last-child{margin-left:auto;width:14px;height:14px;fill:var(--mute);stroke:none}
 .ico{width:48px;height:48px;border-radius:12px;background:var(--deep);color:#fff;display:grid;place-items:center}
 .ico svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .tag.lock{background:var(--line);color:var(--mute)}
@@ -760,8 +761,12 @@ const ICON = {
   'ai-plus':'<svg viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3z"/><path d="M8 9.5v5l4-2.5z"/></svg>',
   web:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 14l-2 2 2 2M15 14l2 2-2 2"/></svg>',
   avner:'<svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 10l3 2-3 2M12 15h5"/></svg>',
-  soon:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>'
+  soon:'<svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9 2h6"/></svg>',
+  github:'<svg viewBox="0 0 24 24"><path d="M9 19c-4 1.5-4-2-6-2.5M15 21v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12 12 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"/></svg>'
 };
+/* Team GitHub link in the sidebar. Public page: only a public address goes here.
+   Change it to the team organization page if the team makes one. */
+const TEAM_GITHUB = 'https://github.com/pbaremm-lgtm';
 const LOCK = '<svg class="lk" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 const PLAY = '<span class="play"><svg viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></svg></span>';
 const EXT = '<svg viewBox="0 0 24 24"><path d="M14 3h7v7h-2V6.4l-8.3 8.3-1.4-1.4L17.6 5H14zM5 5h6v2H7v10h10v-4h2v6H5z"/></svg>';
@@ -788,7 +793,8 @@ function side(route) {
   const link = (k, n, c, ic, extra='') => `<a href="#${k}" class="${cur===k?'on':''}">${ic}${n}${c?`<em>${c}</em>`:''}${extra}</a>`;
   $('#nav').innerHTML = link('home','Home',0,ICON.home)
     + '<div class="grp">For everyone</div>' + items.map(([k,n,c]) => link(k,n,c,ICON[k])).join('')
-    + '<div class="grp">Team videos</div>' + TEAMS.map(t => link('team-'+t.id, esc(t.name), canSee(t)?teamCount(t):0, ICON[t.id]||ICON.videos, canSee(t)?'':LOCK)).join('');
+    + '<div class="grp">Team videos</div>' + TEAMS.map(t => link('team-'+t.id, esc(t.name), canSee(t)?teamCount(t):0, ICON[t.id]||ICON.videos, canSee(t)?'':LOCK)).join('')
+    + '<div class="grp">Team links</div>' + `<a class="ext" href="${esc(TEAM_GITHUB)}" target="_blank" rel="noopener" title="Opens the team GitHub in a new tab">${ICON.github}GitHub${EXT}</a>`;
   const d = doneCount(), pct = Math.round(d / LESSONS.length * 100);
   $('#prog').innerHTML = `<p><strong>${d} of ${LESSONS.length}</strong> lessons finished</p><div class="bar"><i style="width:${pct}%"></i></div><p style="margin:8px 0 0;font-size:13px">Saved in this browser only.</p>`;
 }
