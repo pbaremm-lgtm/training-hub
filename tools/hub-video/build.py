@@ -233,7 +233,12 @@ def add_to_hub(lesson, rel_file, seconds):
     m = re.search(r'\{id:"%s"' % re.escape(lesson["team"]), s)
     if not m:
         raise SystemExit(f"hub: no team with id '{lesson['team']}' in index.html")
-    g0 = s.index("groups:[", m.start()) + len("groups:")
+    gk = s.index("groups:", m.start()) + len("groups:")
+    ref = re.match(r"\s*([A-Za-z_]\w*)", s[gk:])
+    if ref:  # groups kept in a named list, e.g. groups:RECORDINGS
+        g0 = s.index("const %s = [" % ref.group(1)) + len("const %s = " % ref.group(1))
+    else:
+        g0 = s.index("[", gk)
     g1 = match_close(s, g0, "[", "]")
     groups = s[g0:g1]
     entry = hub_entry(lesson, rel_file, seconds)

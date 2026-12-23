@@ -51,8 +51,13 @@ def hub_items():
         items.append((m.group(1), m.group(2)))
     return items
 
+LEDGER_LOCAL = HERE / "ledger.local.json"  # GitHub entries: repo names stay off the public repo
+
+def _read(p):
+    return json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+
 def load_ledger():
-    return json.loads(LEDGER.read_text(encoding="utf-8")) if LEDGER.exists() else {}
+    return {**_read(LEDGER), **_read(LEDGER_LOCAL)}
 
 def walk(base, max_depth, skip_dirs, skip_contains):
     stack = [(base, 0)]
@@ -287,13 +292,14 @@ def report(rows):
     print(f"Saved: {OUT / 'candidates.md'}")
 
 def mark(rel, status, reason, video):
-    led = load_ledger()
+    target = LEDGER_LOCAL if rel.startswith("github:") else LEDGER
+    led = _read(target)
     led[rel] = {"status": status}
     if reason:
         led[rel]["reason"] = reason
     if video:
         led[rel]["video"] = video
-    LEDGER.write_text(json.dumps(led, indent=1, ensure_ascii=False), encoding="utf-8")
+    target.write_text(json.dumps(led, indent=1, ensure_ascii=False), encoding="utf-8")
     print(f"ledger: {rel} -> {status}")
 
 if __name__ == "__main__":
